@@ -1,0 +1,31 @@
+name: Math Atlas Lean
+run-name: ${{ github.event_name == 'issues' && format('Lean issue {0} · {1}', github.event.issue.number, github.event.issue.title) || 'Lean target checks' }}
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/lean-targets.js','checks/lean_verify.py','.github/workflows/lean.yml']
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  check:
+    if: github.event_name != 'issues' || contains(fromJSON('["[Lean] M006","[Lean] M054","[Lean] M055"]'), github.event.issue.title)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile fixed statements and check axiom reports
+        run: |
+          lean --version
+          python3 checks/lean_verify.py

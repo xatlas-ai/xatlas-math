@@ -1,0 +1,35 @@
+#welcome{padding:0 3.65%;display:grid;grid-template-rows:65px 1.85fr 1fr;background:#071a33 none center 49% / 100% 100% no-repeat;font-family:Arial,"Microsoft YaHei",sans-serif}
+#welcome:before{display:none}
+.skyTop{height:65px;margin:0 auto;width:100%;font-size:13px}
+.skyBrand{font-size:18px}.skyLang button{font-size:12px}.finder{display:flex;align-items:center;gap:7px;font-weight:600}
+.skyHero{align-self:center;padding:0 0 44px}
+.skyHero h1{font:700 clamp(55px,6.4vw,104px)/1.08 Arial,sans-serif;margin:18px auto 33px;letter-spacing:-.064em}
+#welcome .skyEnter{margin:0 auto;padding:12px 25px;font-size:14px}
+.dock{align-self:start;justify-self:center;width:min(650px,100%);padding-bottom:22px;min-width:0}
+.dock .connect{margin:0;border-radius:17px;background:linear-gradient(155deg,#132e49f5,#07182bf5);border-color:#8dbdd477}
+#welcome .connectModes{gap:24px}.dock .connectTop{padding:0 21px}.dock .connectModes button{padding:14px 0;font-size:13px}
+.dock .publicOnly{font-size:12px}.dock .connectModes [aria-pressed=true]:after{height:2px}
+.endpoint,.address,.ice,.clients{display:flex;align-items:center;gap:10px}
+.endpoint{padding:17px 21px 14px}.address{flex:1;gap:13px;min-width:0;padding:11px 14px;border:1px solid #3b5977;border-radius:9px;background:#06162b;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}.address b{color:#72dbbd;font-size:12px}
+#welcome .ice{padding:0 17px;background:#c9eaff;color:#0e2944;height:45px;border-radius:8px;font-size:13px;font-weight:600}
+.ice:hover{opacity:.9}.clients{padding:0 22px 17px;color:#bdd3ec;gap:15px;font:12px/1.5 Consolas,monospace;flex-wrap:wrap}
+.clients button:last-child{margin-left:auto;color:#c8edff}.skyFoot{gap:23px;flex-wrap:wrap}.skyFoot a{color:#c9e5f8}
+.connectDialog{margin:auto;width:min(660px,95%);height:fit-content;max-height:90svh;border-radius:19px;background:#10233b;color:white;--muted:#c7d9eb}
+.connectDialog #body{padding:0}.connectDialog .topline{padding:12px 25px;margin:0;border-color:#ffffff24}
+.connectDialog .close,.connectDialog #body a{color:#b1dbff}.connectDialog .connect{margin:0;border:0;border-radius:0}
+#body .agentMethods{display:flex;flex-wrap:wrap;gap:5px}
+.connectDialog .connectCaption{flex-wrap:wrap}
+#body #connectText,#body #labq{margin:0;border:0;background:#09192d;color:white;padding:6px;min-width:0}
+#body #labq{flex:1}#body #labOutput a{color:#b5daff}
+@media(max-aspect-ratio:4/5){#welcome{background-image:none}}
+@media(max-width:720px){
+ #welcome{grid-template-rows:60px 1.65fr 1fr}.skyBrand{font-size:16px}.skyOptions{gap:10px}.skyRepo svg{width:17px}.skyLang button{font-size:11px;padding:3px 6px}.finder{font-size:11px;gap:3px}.finder svg{display:none}
+ .dock .connectTop{padding:0 13px}#welcome .connectModes{gap:16px;justify-content:space-between}
+ .endpoint{padding:14px 12px;gap:7px}.address{font-size:12px;gap:6px;padding:9px;min-height:42px}
+ .clients{padding:0 14px 14px;gap:9px;font-size:11px}.skyFoot{gap:13px;font-size:11px}
+ #welcome .ice{padding:0 11px;height:42px}#welcome .ice svg,.address b{display:none}
+ .skyHero h1{font-size:clamp(46px,12vw,64px);margin-bottom:25px}.skyHero{padding-bottom:26px}
+ .skyKicker{font-size:10px}.dock .connectModes button{font-size:12px}
+}
+@media(max-width:370px){.skyRepo{display:none}.skyFoot{gap:8px}}
+@media(max-height:610px){.skyHero{padding:10px 0 36px}.skyHero h1{font-size:49px;margin:10px auto 17px}}

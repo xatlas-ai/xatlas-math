@@ -1,0 +1,105 @@
+.desk{margin:0 0 44px}
+.desk .projectBox{overflow-wrap:anywhere}
+.desk .projectBox h2{font-size:18px;line-height:1.45;margin:12px 0}
+.desk .ref,.relayPrior,.desk .rel:hover,.desk .trackRow button[aria-pressed=true]{color:var(--accent)}
+.desk .labNote,#body .labNote{color:#606974;line-height:1.65;font-size:13px;margin:12px 0}
+.labPair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:18px}
+.leanCode{display:block;max-width:100%;width:100%;border:1px solid var(--line);background:#f5f7fa;border-radius:12px;color:#142f4a;font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;padding:14px}
+textarea.leanCode{background:white;resize:vertical}
+.deskActions,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pager{justify-content:center;margin:20px 0}
+.trackRow{display:flex;align-items:center;gap:15px;justify-content:space-between;background:white;padding:16px 20px;border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow-wrap:anywhere}
+.trackRow h3{font-size:16px;margin:6px 0;color:var(--ink)}
+.trackRow small{color:#616a78}.trackRow button{flex-shrink:0}
+.flow{width:100%;max-width:530px;margin:auto;position:relative}
+.flow svg{width:100%;height:100%;position:absolute;inset:0}
+.flowNode{position:absolute;width:40%;background:#f7f9fc;border-radius:10px;border:1px solid #d2dce7;font-size:clamp(11px,1.2vw,15px);font-weight:600;text-align:center;line-height:1.24}
+.flowNode small{display:block;font-weight:500;color:#596777;margin-bottom:4px}
+.flowNode[aria-pressed=true]{background:#fff3ed;color:#b63208;border-color:#e58966}
+.desk .good{color:#067458;font-weight:600}
+.teamNav a{font-size:13px;padding:7px 10px}
+#trackOrder{background:white;border:1px solid var(--line);border-radius:7px;padding:6px}
+@media(max-width:1260px){.head .quickStart{display:none}}
+@media(max-width:1040px){header .head{height:auto;flex-wrap:wrap;gap:0}header .brand{height:58px}header nav{order:3;width:100%;height:44px;justify-content:space-between}header .actions{margin-left:auto}}
+@media(max-width:760px){.labPair{grid-template-columns:1fr}.trackRow{flex-wrap:wrap;gap:6px;padding:12px}.trackRow h3{font-size:14px}.flowNode{font-size:12px}header nav{overflow:auto;gap:10px}.desk .projectBox{padding:13px}}
+.relayGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:16px}
+.relayGrid article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.relayGrid h2{font-size:18px;line-height:1.4;margin:14px 0 6px}
+.relayGrid .row{margin-top:auto;padding-top:18px;flex-wrap:wrap}
+.relayGrid small,.relayPrior{font-size:13px;color:var(--accent);margin-top:6px}
+.relayGrid .projectBox p{margin:6px 0}
+.relayGrid .row .outline,.relayGrid .row .primary{font-size:13px}
+@media(max-width:720px){.relayGrid .projectHeading{align-items:center}}
+/* Math Atlas additions to the MIT Ascend Atlas styles. */
+.teamNav,.projectHeading,.targetRow{display:flex;align-items:center;gap:12px}
+.teamNav{margin:0 0 18px;flex-wrap:wrap;gap:7px}
+.teamNav a{font-weight:600;border-radius:9px;padding:8px 13px;color:#535b68;background:white;border:1px solid var(--line)}
+.teamNav a[aria-pressed=true],.stage{color:#ae350d;background:#fff1e8;border-color:#f5bfaa}
+.teamNav a:last-child{margin-left:auto}
+.teamShelf{display:grid;gap:18px}
+.projectBox{min-width:0;border:1px solid var(--line);border-radius:15px;background:white;padding:20px 24px}
+.projectHeading{justify-content:space-between}
+.projectHeading h2{font-size:19px}.projectBox p{color:#525d6b;margin:10px auto 17px}
+.targetRow{border-top:1px solid var(--line);padding:13px 0;gap:20px}
+.targetRow small{display:block;color:#616a78;margin-top:4px;font-size:13px}
+.targetRow div{flex:1;overflow-wrap:anywhere}.targetRow b{font-size:16px}
+.stage{display:inline-block;font-size:12px;padding:4px 8px;border-radius:6px}
+#body .targetBox,#body fieldset{background:#fafbfc;padding:15px;margin:14px 0;border:1px solid var(--line);border-radius:12px;min-width:0}
+.pinInfo{font:13px/1.75 Consolas,monospace;color:#405471;overflow-wrap:anywhere}
+#body .targetBox a.rel{background:#fff;border:1px solid var(--line);font-family:Consolas,monospace}
+#body .targetBox summary{margin-top:10px}#body .targetBox p{font-size:13px}
+@media(max-width:720px){
+ .projectBox{padding:14px}.projectHeading{align-items:start;flex-wrap:wrap}.projectHeading h2{font-size:17px}
+ .targetRow{display:grid;grid-template-columns:1fr auto;gap:8px}.targetRow div{grid-area:2/1/3/3}
+ .teamNav a{padding:6px 8px;font-size:12px}.teamNav{gap:5px}
+ .categories{flex-wrap:wrap}.categories #guide{margin:0}
+}
+#tabs{flex-wrap:wrap;overflow:visible;row-gap:0}
+.categories{align-items:flex-start}
+.categories #guide{margin-top:16px}
+#results .card h3{overflow-wrap:anywhere}
+@media(max-width:720px){#tabs button{height:38px}.categories #guide{margin-top:10px}}
+nav{margin-left:auto}.head .actions{margin-left:0;gap:15px}.actions .outline{min-height:30px;padding:0 10px;font-size:13px}
+#filters select{background:white;height:46px;border-radius:10px;border:1px solid #e2e3e5;padding:0 12px}
+#filters:has(select[hidden]){display:none}
+#results .badge{background:#eef2fa;color:#45618c}
+#results .open{background:#e8f8f1;color:#127954}
+.ref{font:600 13px ui-monospace,Consolas,monospace;color:#717884}
+#results .card p{font-size:14px;color:#686b74;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#results .card h3{font-size:18px;line-height:1.45;letter-spacing:-.3px}
+#results .mode{color:#646873;background:#f4f5f7;white-space:normal;overflow-wrap:anywhere}
+#results .points{color:var(--accent);font-size:16px}
+.rows{display:grid;gap:10px}
+.rows .card{display:grid;grid-template-columns:182px 1fr 25% 115px;align-items:center}
+#results.rows p{display:none}
+.rows .cfoot{margin:auto;padding:0}
+.empty{grid-column:1/-1;padding:42px 16px;text-align:center}
+#body{padding:25px 30px 60px;line-height:1.75;overflow-wrap:anywhere}
+.topline,.row{display:flex;align-items:center;gap:10px}.row{margin:12px 0;flex-wrap:wrap}
+.topline{justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:15px}
+#heading{font-size:21px;line-height:1.45}.close{font-size:26px;color:#6a7180}
+#body p,#body pre{margin:14px 0;white-space:pre-wrap}
+#body pre,#body .info,.rel{background:#f5f6f8;padding:14px;border-radius:10px;font-size:13px}
+#body pre{max-height:300px;overflow:auto}
+#body summary,#body a:not(.primary),.line{cursor:pointer;color:var(--accent)}
+#body h3{margin-top:20px;font-size:16px}
+.rel{display:block;margin:8px 0}
+#body label{display:block;margin:13px 0;font-weight:600}
+#body input,#body select,#body textarea{display:block;width:100%;max-width:100%;margin-top:4px;border:1px solid #dfe2e6;border-radius:8px;background:white;font-weight:400;padding:9px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#18293f;color:white;padding:11px 18px;border-radius:10px;z-index:100}
+#connectText{overflow:auto;max-height:170px}
+@media(max-width:1130px){.quickStart{display:none}}
+@media(max-width:1030px){.head .actions{margin-left:auto}.rows .card{display:flex;align-items:start}.rows .cfoot{margin:0}.rows .ctop{justify-content:space-between}}
+@media(max-width:720px){
+ .head .actions{gap:7px}.head .primary{min-height:32px;padding:0 10px;font-size:13px}
+ .head .outline{padding:0 7px}.hero .intro{width:100%}.intro p{max-width:69%}
+ .hero .chip{width:48%;top:22%;right:-13%}
+ .intro h1{font-size:29px}.intro p{font-size:13px}#stats{margin-top:18px}
+ .tools{flex-wrap:wrap}.tools .search{flex:1 1 100%}
+ #filters{flex:1}#filters select{width:100%}#layout{margin-left:auto}
+ #tabs{gap:13px}#tabs button{font-size:13px}
+ #body{padding:18px}.skyTitle{margin:auto;max-width:90%}
+ #results.rows .card{padding:14px}.categories #guide{font-size:11px}
+}
+#summary:empty,.categories:has(#tabs:empty):has(#guide[hidden]){display:none}
+@media(max-width:430px){.head .github{display:none}.brand{font-size:17px}.brand img{width:24px}.head .primary{font-size:12px;padding:0 7px}.actions{gap:4px}}

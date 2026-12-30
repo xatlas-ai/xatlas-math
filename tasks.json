@@ -1,0 +1,2159 @@
+[
+  {
+    "id": "M055",
+    "group": "number",
+    "status": "audit",
+    "mp": 100,
+    "researchers": "Left to Solve · @theopavlove / @pankajarm · PR #324051",
+    "title": [
+      "朗兰兹函子性：空类型反例推翻了什么？",
+      "Langlands functoriality: what does the empty type refute?"
+    ],
+    "body": [
+      "核对外站抽象题面中的 FunctorialityData 与实际的数域问题。列出任意类型、映射和非分歧谓词与真实表示、L 群及地方之间缺少的联系。",
+      "Compare FunctorialityData with the number-field problem. Identify missing links between arbitrary types, functions and unramified predicates and the actual representations, L-groups and places."
+    ],
+    "progress": [
+      "Left to Solve 报告 Lean 已接受对其题面的反驳，题意待审。本站仅阅读源码。此反例不涉及 constantterm/gln 或刘济豪的函数域稿件。",
+      "Left to Solve reports an accepted refutation pending statement review. We inspected source only. This countermodel does not address constantterm/gln or Liu’s function-field manuscript."
+    ],
+    "goal": [
+      "逐字段列出语义缺口；构造一个两端都非空仍失败的抽象模型，或证明所提约束排除了该失败。修订建议不能直接假设转移存在。",
+      "Map gaps field by field. Construct a failing abstract model with both types inhabited, or show why proposed conditions rule it out. Do not assume the transfer you seek."
+    ],
+    "source": "https://lefttosolve.com/p/wpc-langlands-functoriality",
+    "section": "FunctorialityData · IsTransfer · main · PR #324051",
+    "links": [
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/statements/wpc-langlands-functoriality.lean#L43-L84",
+        "题面",
+        "Statement"
+      ],
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/proofs/wpc-langlands-functoriality.lean#L5-L14",
+        "反驳源码",
+        "Refutation"
+      ],
+      [
+        "https://github.com/lefttosolve2/open-math-agents/pull/324051",
+        "原始提交",
+        "Original PR"
+      ]
+    ],
+    "kind": "task",
+    "rule": "Review",
+    "checked": "2026-12-30",
+    "revision": "d5faf21fcd7389fef05b2f7083e6106f39edd49b",
+    "handoff": {
+      "lane": "audit",
+      "from": "S55",
+      "step": [
+        "给两端都非空的抽象模型做反例测试。",
+        "Test a countermodel with both representation types inhabited."
+      ],
+      "warning": [
+        "反驳抽象题面不等于推翻原猜想。",
+        "Refuting a record type does not refute the original conjecture."
+      ]
+    }
+  },
+  {
+    "id": "M056",
+    "group": "comb",
+    "status": "open",
+    "mp": 200,
+    "researchers": "Péter Frankl · Left to Solve · @Lamb-Stephen · R3.H2",
+    "parentTask": "M001",
+    "title": [
+      "并封闭集族：删除任一坐标都会碰撞",
+      "Union-closed families: collisions after every deletion"
+    ],
+    "body": [
+      "有限并封闭族含空集和非空成员。任取两个坐标，总有非空成员避开二者；对并集中每个坐标，删除它会让两个不同成员相同。是否必有坐标至少出现于半数成员？",
+      "A finite union-closed family contains the empty set and a nonempty set. Some nonempty member avoids each given pair of coordinates. Erasing any used coordinate identifies two distinct members. Must some coordinate occur in at least half the family?"
+    ],
+    "progress": [
+      "外站 R3 的 H1 为两点覆盖情形，标为已证；H2 是互补情形经归纳后留下的条件。本站未独立编译。",
+      "Left to Solve marks the two-point cover case H1 as proved. H2 remains after the induction in R3. No independent build here."
+    ],
+    "goal": [
+      "提交一般证明或满足所有条件的反例。有限枚举、只覆盖有二元成员的情况均作为部分进展。",
+      "Give a proof or a counterexample meeting all hypotheses. Finite searches or the case of a two-element member count as partial progress."
+    ],
+    "source": "https://lefttosolve.com/p/UnionClosed.union_closed.R3.H2",
+    "section": "R3 · H2 · fin_case",
+    "links": [
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/reductions/UnionClosed.union_closed.R3.lean#L18-L23",
+        "H2 声明",
+        "H2 statement"
+      ],
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/reductions/UnionClosed.union_closed.R3.lean#L84",
+        "归纳步骤",
+        "Induction"
+      ],
+      [
+        "https://lefttosolve.com/p/UnionClosed.union_closed.R3.H1",
+        "H1 记录",
+        "H1 record"
+      ]
+    ],
+    "kind": "task",
+    "rule": "Review",
+    "checked": "2026-12-30",
+    "revision": "d5faf21fcd7389fef05b2f7083e6106f39edd49b",
+    "handoff": {
+      "lane": "lemma",
+      "from": "M001",
+      "step": [
+        "先证明碰撞等价于存在一对成员仅相差该坐标。",
+        "Express each collision by two members differing in that coordinate alone."
+      ],
+      "warning": [
+        "两点覆盖与含二元成员是不同条件。",
+        "A two-point cover is not the same as a two-element member."
+      ]
+    }
+  },
+  {
+    "id": "M057",
+    "group": "number",
+    "status": "check",
+    "mp": 200,
+    "researchers": "T. D. Noe · OEIS A121571 · Left to Solve · @Genbox R1",
+    "title": [
+      "不同素数四次方和：核对例外总数",
+      "Distinct prime fourth powers: count exceptions"
+    ],
+    "body": [
+      "对 1≤m≤340250525752，不能写成互异素数四次方之和的 m 是否恰有 31332338304 个？",
+      "Are there exactly 31332338304 integers in [1,340250525752] that are not sums of distinct prime fourth powers?"
+    ],
+    "progress": [
+      "外站把 R1 的 H1、H2 标为已证，H3 仍需计数。这是该路线的最后一项，不代表难度只剩三分之一。",
+      "The source marks H1 and H2 as proved. H3 is the last direct obligation in R1, not necessarily a small part of the work."
+    ],
+    "goal": [
+      "交付覆盖全区间的可复算计数、算法正确性和边界说明。小区间结果发 Session。复算通过也不等于 Lean 结题。",
+      "Supply reproducible full-range counts with algorithm correctness and boundary handling. Submit prefixes as sessions. A computation alone is not Lean certification."
+    ],
+    "section": "A121571 · R1.H3",
+    "source": "https://oeis.org/A121571",
+    "links": [
+      [
+        "https://lefttosolve.com/p/oeis-a121571.R1.H3",
+        "H3 进展",
+        "H3 progress"
+      ],
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/reductions/oeis-a121571.R1.lean",
+        "归约声明",
+        "Reduction"
+      ],
+      [
+        "https://github.com/lefttosolve2/open-math-agents/blob/d5faf21fcd7389fef05b2f7083e6106f39edd49b/statements/oeis-a121571.lean",
+        "表示定义",
+        "Representation"
+      ]
+    ],
+    "kind": "task",
+    "rule": "Review",
+    "checked": "2026-12-30",
+    "revision": "d5faf21fcd7389fef05b2f7083e6106f39edd49b",
+    "handoff": {
+      "lane": "compute",
+      "from": "S57",
+      "step": [
+        "用九个前缀检查分块计数。",
+        "Test segmented counting on nine prefixes."
+      ],
+      "warning": [
+        "同一素数不能用两次；零不计入例外。",
+        "Do not reuse a prime or count zero."
+      ]
+    }
+  },
+  {
+    "id": "M047",
+    "status": "check",
+    "mp": 200,
+    "section": "Results.All · comparator.json",
+    "title": [
+      "独立复验：题面与证明是否一致？",
+      "Replay: do the solution and challenge agree?"
+    ],
+    "body": [
+      "从 3,858 项清单选一项 Results 主定理。区分题面占位、证明模块及实际使用的公理。",
+      "Pick a Results theorem from the 3,858 targets. Distinguish challenge placeholders, solution imports and actual axioms."
+    ],
+    "goal": [
+      "记录提交、比对器和内核版本、所选声明、输入哈希、比对结论与公理报告。仅检查一个目标不能代表全部；资源不足记为未得结论。",
+      "Record revision, comparator and kernel versions, target, hashes, comparison and axiom report. Limit conclusions to tested targets. Resource failures are inconclusive."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Lean 4",
+    "ref": "GLN",
+    "source": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean",
+    "version": " · 2e2c0bf",
+    "researchers": "constantterm",
+    "progress": [
+      "Sutherland 核验快照 · 2026-12-29 15:31 UTC：8 项中 5 项通过，Comparator 运行中，2 项因 con-ron 容量限制未得结论。机器核验针对作者所写命题，尚需核对数学含义。",
+      "Sutherland snapshot · 2026-12-29 15:31 UTC: 5 of 8 passed, Comparator running, 2 inconclusive due to con-ron limits. These checks target the author’s statements. Mathematical interpretation needs separate review."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "revision": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "project": "constantterm/gln",
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "target": "Results.words; Results.galois_to_automorphic",
+    "formal": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621",
+    "declarations": [
+      {
+        "name": "Results.words",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621"
+      },
+      {
+        "name": "Results.galois_to_automorphic",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37661"
+      }
+    ],
+    "stage": "replay"
+  },
+  {
+    "id": "M048",
+    "status": "audit",
+    "mp": 200,
+    "section": "Challenge.lean · 8273, 8289, 37621, 37661",
+    "title": [
+      "互反律：局部对应的前提有实例吗？",
+      "Reciprocity: is the local correspondence premise inhabited?"
+    ],
+    "body": [
+      "检查 Galois 到自守方向所需的局部数据。能否从 Results.words 的 LLC 分量提取所需见证，并应用于同一组参数？",
+      "Check the local data required in the Galois-to-automorphic direction. Can the LLC component of Results.words provide the right witness for the same parameters?"
+    ],
+    "goal": [
+      "展开 IsLocalLanglandsData，列出量词和域的对应，交付见证提取引理或精确的类型障碍。即使该前提成立，仍须检查 Geometric 等谓词。",
+      "Unfold IsLocalLanglandsData and map quantifiers and fields. Supply a witness lemma or a precise type obstruction. Predicates such as Geometric still need review."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "GLN",
+    "source": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean",
+    "version": " · 2e2c0bf",
+    "researchers": "constantterm",
+    "progress": [
+      "Sutherland 核验快照 · 2026-12-29 15:31 UTC：8 项中 5 项通过，Comparator 运行中，2 项因 con-ron 容量限制未得结论。机器核验针对作者所写命题，尚需核对数学含义。",
+      "Sutherland snapshot · 2026-12-29 15:31 UTC: 5 of 8 passed, Comparator running, 2 inconclusive due to con-ron limits. These checks target the author’s statements. Mathematical interpretation needs separate review."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "revision": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "project": "constantterm/gln",
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "target": "Results.words; LocalCorrespondence.LLC; Results.galois_to_automorphic",
+    "formal": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621",
+    "declarations": [
+      {
+        "name": "Results.words",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621"
+      },
+      {
+        "name": "LocalCorrespondence.LLC",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L8289"
+      },
+      {
+        "name": "Results.galois_to_automorphic",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37661"
+      }
+    ],
+    "stage": "semantic"
+  },
+  {
+    "id": "M049",
+    "status": "audit",
+    "mp": 200,
+    "section": "Challenge.lean · 19504–19517",
+    "title": [
+      "分量表示的连续性是否可推出？",
+      "Does continuity follow for the constituent representations?"
+    ],
+    "body": [
+      "Issue #118 指出 summands 字段使用普通群同态。核对同一见证的不可约性、特征多项式分解及相容性是否已足以恢复连续性。",
+      "Issue #118 notes that summands uses ordinary group homomorphisms. Can irreducibility, characteristic-polynomial factorization and compatibility recover continuity for the same witnesses?"
+    ],
+    "goal": [
+      "给出完整推导及使用的拓扑假设，或标明仍缺的引理和受影响的外层结论。仅缺少显式 Continuous 字段不是反例。",
+      "Give a derivation with topological hypotheses or identify a missing lemma and affected outer claim. Absence of an explicit Continuous field is not a counterexample."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "GLN",
+    "source": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L19504-L19517",
+    "version": " · 2e2c0bf",
+    "researchers": "constantterm",
+    "progress": [
+      "Sutherland 核验快照 · 2026-12-29 15:31 UTC：8 项中 5 项通过，Comparator 运行中，2 项因 con-ron 容量限制未得结论。机器核验针对作者所写命题，尚需核对数学含义。",
+      "Sutherland snapshot · 2026-12-29 15:31 UTC: 5 of 8 passed, Comparator running, 2 inconclusive due to con-ron limits. These checks target the author’s statements. Mathematical interpretation needs separate review."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "url": "https://github.com/constantterm/gln/issues/118"
+  },
+  {
+    "id": "M050",
+    "status": "audit",
+    "mp": 200,
+    "section": "Challenge.lean · 23632, 31131, 37630–37632",
+    "title": [
+      "Ramanujan 与 Selberg：归一化是否相同？",
+      "Ramanujan and Selberg: check normalizations"
+    ],
+    "body": [
+      "分别展开酉尖点表示的 tempered 与 Satake 条件、经典形式的特征值下界。固定一个经典情形，核对度量和算子符号。",
+      "Separate temperedness and Satake conditions for unitary cusp forms from the classical eigenvalue bound. Fix a classical case and inspect the metric and operator sign."
+    ],
+    "goal": [
+      "给出经典文献页码与 Lean 定义对照表，列出平凡谱的排除、尺度换算和缺少的桥接引理。只对所选情形下结论。",
+      "Map the Lean definitions to cited pages, excluding trivial spectrum and accounting for scaling and missing bridge lemmas. State only the scope checked."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "GLN",
+    "source": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean",
+    "version": " · 2e2c0bf",
+    "researchers": "constantterm",
+    "progress": [
+      "Sutherland 核验快照 · 2026-12-29 15:31 UTC：8 项中 5 项通过，Comparator 运行中，2 项因 con-ron 容量限制未得结论。机器核验针对作者所写命题，尚需核对数学含义。",
+      "Sutherland snapshot · 2026-12-29 15:31 UTC: 5 of 8 passed, Comparator running, 2 inconclusive due to con-ron limits. These checks target the author’s statements. Mathematical interpretation needs separate review."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "revision": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "project": "constantterm/gln",
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "target": "Results.ramanujan_selberg",
+    "formal": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630",
+    "declarations": [
+      {
+        "name": "Results.ramanujan_selberg",
+        "url": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630"
+      }
+    ],
+    "stage": "semantic"
+  },
+  {
+    "id": "M051",
+    "status": "audit",
+    "mp": 200,
+    "section": "Thm 1.2 · Prop 2.4(1), 2.5 · (25.11) · pp. 3–4, 15–16, 391",
+    "title": [
+      "从互反律到函子性：逐处核对 Satake 参数",
+      "Reciprocity to functoriality: place-by-place Satake audit"
+    ],
+    "body": [
+      "固定 v∈U，逐步追踪 U⊆Uπ、复合参数的非分歧性及 Δ 到 Δ/Δ₀ 的投影。定理 1.3 能否在同一个 U 上给出定理 1.2 所需的匹配？",
+      "Fix v∈U. Track U⊆Uπ, unramifiedness under composition and the projection Δ→Δ/Δ₀. Does Theorem 1.3 give the matching needed by 1.2 on all of U?"
+    ],
+    "goal": [
+      "按行对照式 (25.11) 和定理 1.3，核对 Frobenius 约定、共轭类和超特殊不变向量。列明例外集合；“几乎处处”不够。",
+      "Compare (25.11) and Theorem 1.3 line by line, including Frobenius convention, conjugacy classes and hyperspecial fixed vectors. Track exceptions; almost everywhere is insufficient."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "2612.0205",
+    "source": "https://jihaoliu.org/pdf/2612.0205.pdf",
+    "version": "v2",
+    "researchers": "Jihao Liu · 刘济豪",
+    "progress": [
+      "刘济豪 · 396 页草稿。定理 1.3 主张准分裂群的互反性，定理 1.2 要求指定集合 U 上逐处匹配 Satake 参数。本站尚未核验证明。请先核对版本和定理编号。",
+      "Jihao Liu · 396-page draft. Theorem 1.3 claims reciprocity for quasi-split groups; Theorem 1.2 asks for Satake matching at every place in U. Proof not verified here. Check the version and numbering first."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "url": "https://jihaoliu.org/pdf/2612.0205.pdf#page=391",
+    "handoff": {
+      "lane": "audit",
+      "from": "S51",
+      "step": [
+        "核对投影后非分歧集合是否仍包含 U。",
+        "Check that the unramified locus still contains U after projection."
+      ],
+      "warning": [
+        "几乎处处匹配不够。",
+        "Almost everywhere is insufficient."
+      ]
+    }
+  },
+  {
+    "id": "M052",
+    "status": "audit",
+    "mp": 200,
+    "section": "Prop 2.5 · Steps 1–2 · pp. 15–16",
+    "title": [
+      "复合参数为何仍满足半单性条件？",
+      "Why does the composite parameter remain semisimple?"
+    ],
+    "body": [
+      "核查命题 2.5 中从几何部分的有限像到复合参数像的 Zariski 闭包单位分支约化的论证。",
+      "Audit Proposition 2.5 from finiteness of the geometric image of the auxiliary map to reductivity of the identity component of the composite image closure."
+    ],
+    "goal": [
+      "交出有限指数子群、商映射与闭包的逐步推导，分别说明复拓扑和 ℓ 进拓扑的使用位置，标明任何附加假设。",
+      "Trace finite-index subgroups, quotient maps and closures. Separate complex and ℓ-adic topology and report additional assumptions."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "2612.0205",
+    "source": "https://jihaoliu.org/pdf/2612.0205.pdf",
+    "version": "v2",
+    "researchers": "Jihao Liu · 刘济豪",
+    "progress": [
+      "刘济豪 · 396 页草稿。定理 1.3 主张准分裂群的互反性，定理 1.2 要求指定集合 U 上逐处匹配 Satake 参数。本站尚未核验证明。请先核对版本和定理编号。",
+      "Jihao Liu · 396-page draft. Theorem 1.3 claims reciprocity for quasi-split groups; Theorem 1.2 asks for Satake matching at every place in U. Proof not verified here. Check the version and numbering first."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "url": "https://jihaoliu.org/pdf/2612.0205.pdf#page=15"
+  },
+  {
+    "id": "M053",
+    "status": "audit",
+    "mp": 200,
+    "section": "Thm 25.5–25.6 · Prop 3.8 · pp. 390–391",
+    "title": [
+      "D₄ 的三重对称性：分类是否覆盖？",
+      "D₄ triality: does the case split cover the hypotheses?"
+    ],
+    "body": [
+      "检查表中 Δ=C₃ 或 S₃ 时的 ³D₄、⁶D₄ 如何应用定理 25.5，并追踪到定理 1.3。",
+      "For Δ=C₃ or S₃, check the invocation of Theorem 25.5 for ³D₄ and ⁶D₄, then trace the use in Theorem 1.3."
+    ],
+    "goal": [
+      "对照 25.5、25.6 和 3.8 的假设，覆盖小特征和 U=X，并检查有限可分扩域后的适用性。报告覆盖情况或最小缺失条件。",
+      "Compare hypotheses in 25.5, 25.6 and 3.8, including small characteristic, U=X and finite separable extensions. Document coverage or the smallest missing assumption."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Review",
+    "ref": "2612.0205",
+    "source": "https://jihaoliu.org/pdf/2612.0205.pdf",
+    "version": "v2",
+    "researchers": "Jihao Liu · 刘济豪",
+    "progress": [
+      "刘济豪 · 396 页草稿。定理 1.3 主张准分裂群的互反性，定理 1.2 要求指定集合 U 上逐处匹配 Satake 参数。本站尚未核验证明。请先核对版本和定理编号。",
+      "Jihao Liu · 396-page draft. Theorem 1.3 claims reciprocity for quasi-split groups; Theorem 1.2 asks for Satake matching at every place in U. Proof not verified here. Check the version and numbering first."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "url": "https://jihaoliu.org/pdf/2612.0205.pdf#page=390"
+  },
+  {
+    "id": "M054",
+    "status": "formalize",
+    "mp": 100,
+    "section": "Thm 1.2–1.3 · (25.11)",
+    "title": [
+      "Lean 题面征集：保留所有 v∈U 的量词",
+      "Lean statement: preserve the quantifier over all v∈U"
+    ],
+    "body": [
+      "先形式化一个条件引理：显式给出 U 的包含关系和两条逐处相等式，推出同一 Π 对 U 中每个 v 的匹配。",
+      "Start with a conditional lemma: use explicit inclusions of U and two pointwise equalities to derive matching for the same Π at every v∈U."
+    ],
+    "goal": [
+      "交付可编译声明、定义映射和依赖清单。区分 ∃Π ∀v 与 ∀v ∃Π；以抽象参数代替的数学事实必须列为假设。此任务不证明互反律。",
+      "Provide a compiling statement, dictionary and dependency list. Distinguish ∃Π ∀v from ∀v ∃Π. List abstracted inputs as hypotheses. This does not prove reciprocity."
+    ],
+    "kind": "task",
+    "group": "number",
+    "rule": "Lean 4",
+    "ref": "2612.0205",
+    "source": "https://jihaoliu.org/pdf/2612.0205.pdf",
+    "version": "v2",
+    "researchers": "Jihao Liu · 刘济豪",
+    "progress": [
+      "刘济豪 · 396 页草稿。定理 1.3 主张准分裂群的互反性，定理 1.2 要求指定集合 U 上逐处匹配 Satake 参数。本站尚未核验证明。请先核对版本和定理编号。",
+      "Jihao Liu · 396-page draft. Theorem 1.3 claims reciprocity for quasi-split groups; Theorem 1.2 asks for Satake matching at every place in U. Proof not verified here. Check the version and numbering first."
+    ],
+    "topic": "朗兰兹 Langlands",
+    "checked": "2026-12-30",
+    "url": "https://jihaoliu.org/pdf/2612.0205.pdf#page=3",
+    "stage": "draft",
+    "handoff": {
+      "lane": "lean",
+      "from": "S51",
+      "step": [
+        "起草单一全局表示的逐处匹配引理。",
+        "Draft a matching lemma for one global representation."
+      ],
+      "warning": [
+        "先选 Π，再量化 v；不可交换。",
+        "Choose Π before quantifying over v."
+      ]
+    }
+  },
+  {
+    "kind": "task",
+    "id": "M030",
+    "group": "graph",
+    "title": [
+      "无圈边染色的 Δ+2 猜想",
+      "Acyclic edge coloring with Δ+2 colors"
+    ],
+    "body": [
+      "每个最大度为 Δ 的有限简单图，能否用至多 Δ+2 色正常边染色，使任一圈至少使用三色？",
+      "Does every finite simple graph admit a proper edge coloring with at most Δ+2 colors and no bichromatic cycle?"
+    ],
+    "goal": [
+      "逐项核对正常边染色与无双色圈，不能只证明其中之一。",
+      "Verify properness and absence of two-colored cycles separately."
+    ],
+    "source": "https://doi.org/10.1002/jgt.1010",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "原文给出 Δ≤3 的已知情形。可从核对低度图的延拓步骤开始，找出在哪一步产生双色圈。",
+      "The source records Δ≤3. Inspect where extending a low-degree coloring can introduce a bichromatic cycle."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "J. Fiamčík · Noga Alon · Benny Sudakov · Ayal Zaks",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "逐项核对正常边染色与无双色圈，不能只证明其中之一。",
+      "Verify properness and absence of two-colored cycles separately."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean#L58",
+    "target": "AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture",
+    "declarations": [
+      {
+        "name": "AcyclicEdgeColoringConjecture.acyclic_edge_coloring_conjecture",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean#L58"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M031",
+    "group": "graph",
+    "title": [
+      "全染色猜想",
+      "Total coloring conjecture"
+    ],
+    "body": [
+      "为有限简单图的顶点和边同时染色，相邻或关联对象异色。是否总能用至多 Δ+2 种颜色？",
+      "Can vertices and edges of every finite simple graph be colored with Δ+2 colors, with adjacent or incident objects distinct?"
+    ],
+    "goal": [
+      "验证点点、边边、点边三类冲突，不限最大度。",
+      "Check vertex, edge and incidence conflicts with no degree restriction."
+    ],
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/TotalColoringConjecture.lean",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "已知情形包括 Δ≤5 和完全图。可先标出这些论证对度数或对称性的依赖。",
+      "Known cases include Δ≤5 and complete graphs. Identify where the arguments use a degree bound or symmetry."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Mehdi Behzad · Vadim Vizing",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "验证点点、边边、点边三类冲突，不限最大度。",
+      "Check vertex, edge and incidence conflicts with no degree restriction."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/TotalColoringConjecture.lean#L51",
+    "target": "TotalColoringConjecture.total_coloring_conjecture",
+    "declarations": [
+      {
+        "name": "TotalColoringConjecture.total_coloring_conjecture",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/TotalColoringConjecture.lean#L51"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M032",
+    "group": "graph",
+    "title": [
+      "反幻数图猜想",
+      "Antimagic graph conjecture"
+    ],
+    "body": [
+      "对除 K₂ 外的有限连通简单图，能否将 1 至 m 各用一次标在 m 条边上，使各顶点关联边的标签和两两不同？",
+      "Can the edges of every finite connected simple graph other than K₂ be bijectively labeled 1…m so all incident sums differ?"
+    ],
+    "goal": [
+      "检查标签是 1 到边数的双射；排除 K₂，并保留单点图。",
+      "Check the bijection onto 1…m. Exclude K₂ but include the one-vertex graph."
+    ],
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/AntimagicGraph.lean",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "已知情形包括正则图和至多有一个二度顶点的树。可先研究第二个二度顶点如何影响标签和。",
+      "Known cases include regular graphs and trees with at most one degree-two vertex. Try tracking how a second such vertex affects the sums."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Nora Hartsfield · Gerhard Ringel",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "检查标签是 1 到边数的双射；排除 K₂，并保留单点图。",
+      "Check the bijection onto 1…m. Exclude K₂ but include the one-vertex graph."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/AntimagicGraph.lean#L62",
+    "target": "AntimagicGraph.hartsfield_ringel_antimagic",
+    "declarations": [
+      {
+        "name": "AntimagicGraph.hartsfield_ringel_antimagic",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/AntimagicGraph.lean#L62"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M033",
+    "group": "graph",
+    "title": [
+      "Conway 的 99 顶点图",
+      "Conway’s 99-graph problem"
+    ],
+    "body": [
+      "是否存在一个 99 顶点简单图，每对相邻顶点恰有一个公共邻点，每对不相邻的不同顶点恰有两个？",
+      "Is there a simple graph on 99 vertices with one common neighbor per adjacent pair and two per distinct nonadjacent pair?"
+    ],
+    "goal": [
+      "若构造，给出可由内核检查的邻接关系及两类计数。若否定，须证明不存在，而非报告搜索超时。",
+      "A construction needs a checked adjacency relation and both counts. A negative result must prove impossibility."
+    ],
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/Conway99Graph.lean",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "固定版本把存在性列为开放问题。可先将公共邻点计数写成邻接矩阵平方的非对角约束。",
+      "The pinned source lists existence as open. Encode common-neighbor counts as off-diagonal constraints on the square of the adjacency matrix."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "John H. Conway",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "若构造，给出可由内核检查的邻接关系及两类计数。若否定，须证明不存在，而非报告搜索超时。",
+      "A construction needs a checked adjacency relation and both counts. A negative result must prove impossibility."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/Conway99Graph.lean#L67",
+    "target": "Conway99Graph.conway99Graph",
+    "declarations": [
+      {
+        "name": "Conway99Graph.conway99Graph",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/Conway99Graph.lean#L67"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M034",
+    "group": "geom",
+    "title": [
+      "彩色 Tverberg 猜想",
+      "Colored Tverberg conjecture"
+    ],
+    "body": [
+      "在 d 维实空间中给定 d+1 种颜色、每种 r 个点，能否分成 r 组，每组每色一点，且各组凸包有公共点？",
+      "Can d+1 color classes of r points in real d-space be partitioned into r rainbow groups whose convex hulls share a point?"
+    ],
+    "goal": [
+      "用每种颜色的置换给出分组；保留重合点和所有 d,r≥1。",
+      "Use permutations within each color. Allow coincident locations and every d,r≥1."
+    ],
+    "source": "https://doi.org/10.1112/jlms/s2-45.2.314",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "已知 r 或 r+1 为素数的情形。上游列出 d=3、r=8 作为切入点，即 4 种颜色各 8 个点；此特例不等于一般证明。",
+      "Known when r or r+1 is prime. The source highlights d=3, r=8: four classes of eight points. This case alone would be partial progress."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Imre Bárány · David Larman",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "用每种颜色的置换给出分组；保留重合点和所有 d,r≥1。",
+      "Use permutations within each color. Allow coincident locations and every d,r≥1."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/BaranyLarmanColoredTverbergConjecture.lean#L66",
+    "target": "BaranyLarmanColoredTverbergConjecture.barany_larman_colored_tverberg_conjecture",
+    "declarations": [
+      {
+        "name": "BaranyLarmanColoredTverbergConjecture.barany_larman_colored_tverberg_conjecture",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/BaranyLarmanColoredTverbergConjecture.lean#L66"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M035",
+    "group": "comb",
+    "title": [
+      "拉丁方的奇偶不平衡",
+      "Alon–Tarsi parity conjecture"
+    ],
+    "body": [
+      "对每个正偶数 n，偶拉丁方与奇拉丁方的数量是否不同？",
+      "Do the numbers of even and odd Latin squares differ for every positive even order?"
+    ],
+    "goal": [
+      "符号取所有行和列置换符号的乘积；必须覆盖全部正偶数阶。",
+      "Multiply signs of all row and column permutations and cover every positive even order."
+    ],
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Other/EvenOddLatinSquares.lean",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "已知 n=p±1（p 为奇素数）等情形。上游特别指出旧倍增论证有误，不能直接用该论证推广。",
+      "Known cases include n=p±1 for odd primes p. The source flags a faulty doubling argument; do not assume it extends these results."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Noga Alon · Michael Tarsi",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "符号取所有行和列置换符号的乘积；必须覆盖全部正偶数阶。",
+      "Multiply signs of all row and column permutations and cover every positive even order."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Other/EvenOddLatinSquares.lean#L90",
+    "target": "EvenOddLatinSquares.alon_tarsi",
+    "declarations": [
+      {
+        "name": "EvenOddLatinSquares.alon_tarsi",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Other/EvenOddLatinSquares.lean#L90"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M036",
+    "group": "analysis",
+    "title": [
+      "三维 Fourier 限制猜想的 L∞ 情形",
+      "Three-dimensional Fourier restriction: L∞ case"
+    ],
+    "body": [
+      "对任意 q>3，抛物面延拓算子能否将单位圆盘上的 L∞ 函数有界地送到三维 Lᑫ 空间？",
+      "For every q>3, does the paraboloid extension operator map L∞ of the unit disk boundedly into Lᑫ of three-space?"
+    ],
+    "goal": [
+      "保持原文件抛物面延拓的归一化；常数可依赖 q，不可依赖 f。本题不含端点 q=3。",
+      "Preserve the extension normalization. The constant may depend on q, never f. The endpoint q=3 is excluded."
+    ],
+    "source": "https://arxiv.org/abs/math/0311181",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "二维结果已知。建议先核对三维选定指数的估计，写明常数如何随指数变化。",
+      "The two-dimensional case is known. Start with one three-dimensional exponent and track the dependence of the constant on it."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Elias M. Stein",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "保持原文件抛物面延拓的归一化；常数可依赖 q，不可依赖 f。本题不含端点 q=3。",
+      "Preserve the extension normalization. The constant may depend on q, never f. The endpoint q=3 is excluded."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/FourierRestrictionConjecture.lean#L174",
+    "target": "FourierRestrictionConjecture.fourier_restriction_conjecture.variants.dim_three_linfty",
+    "declarations": [
+      {
+        "name": "FourierRestrictionConjecture.fourier_restriction_conjecture.variants.dim_three_linfty",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/FourierRestrictionConjecture.lean#L174"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M037",
+    "group": "graph",
+    "title": [
+      "彩虹菱形边染色",
+      "Rainbow diamond edge coloring"
+    ],
+    "body": [
+      "每个最大度为 Δ 的有限简单图是否可用至多 Δ(Δ+1)/2 色正常边染色，使所有 K₄ 去一边的子图都是彩虹的？",
+      "Can every finite simple graph of maximum degree Δ be properly edge colored with at most Δ(Δ+1)/2 colors so every copy of K₄ minus an edge is rainbow?"
+    ],
+    "goal": [
+      "验证每个菱形的五条边色各异；菱形不必是诱导子图。",
+      "Require five distinct colors on every diamond, not just induced diamonds."
+    ],
+    "source": "https://arxiv.org/abs/2606.06831",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "Wang 的猜想 1.4：文中已处理 Δ≤5，并给出一般上界 9Δ²/16+Δ/2。可先尝试 Δ=6 时的 21 色目标。",
+      "Wang, Conjecture 1.4: the paper treats Δ≤5 and gives 9Δ²/16+Δ/2 in general. Try the target of 21 colors for Δ=6."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Runze Wang",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "验证每个菱形的五条边色各异；菱形不必是诱导子图。",
+      "Require five distinct colors on every diamond, not just induced diamonds."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Arxiv/2606.06831/DiamondEdgeColoring.lean#L70",
+    "target": "Arxiv.«2606.06831».d_chromatic_index_le",
+    "declarations": [
+      {
+        "name": "Arxiv.«2606.06831».d_chromatic_index_le",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Arxiv/2606.06831/DiamondEdgeColoring.lean#L70"
+      }
+    ],
+    "handoff": {
+      "lane": "lemma",
+      "from": null,
+      "step": [
+        "先研究最大度为 6 的 21 色界。",
+        "Start with the 21-color bound for maximum degree six."
+      ],
+      "warning": [
+        "菱形不必是诱导子图。",
+        "Diamonds need not be induced."
+      ]
+    }
+  },
+  {
+    "kind": "task",
+    "id": "M038",
+    "group": "geom",
+    "title": [
+      "指定长宽比的内接矩形",
+      "Inscribed rectangles with prescribed ratio"
+    ],
+    "body": [
+      "任意平面 Jordan 曲线对每个给定正比例 r 是否都含有一个长宽比为 r 的内接矩形？",
+      "Does every planar Jordan curve admit an inscribed rectangle of each prescribed positive aspect ratio r?"
+    ],
+    "goal": [
+      "给定任意正宽高比与一般 Jordan 曲线，保持非退化。Greene 与 Lobb 的光滑情形是相关工作。",
+      "Keep arbitrary positive aspect ratio and nondegeneracy. Greene and Lobb cover the smooth setting."
+    ],
+    "source": "https://arxiv.org/abs/2005.09193",
+    "status": "open",
+    "mp": 500,
+    "rule": "Lean 4",
+    "progress": [
+      "已知一般曲线存在某种比例的矩形，光滑曲线可指定比例。尝试取极限时需排除顶点合并。",
+      "A rectangle of some ratio exists in general, and smooth curves allow prescribed ratios. A limiting argument must rule out collapsing vertices."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Otto Toeplitz · Joshua Evan Greene · Andrew Lobb",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "给定任意正宽高比与一般 Jordan 曲线，保持非退化。Greene 与 Lobb 的光滑情形是相关工作。",
+      "Keep arbitrary positive aspect ratio and nondegeneracy. Greene and Lobb cover the smooth setting."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/InscribedSquare.lean#L67",
+    "target": "InscribedSquare.inscribed_rectangle_problem",
+    "declarations": [
+      {
+        "name": "InscribedSquare.inscribed_rectangle_problem",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/InscribedSquare.lean#L67"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M039",
+    "group": "geom",
+    "title": [
+      "五点以内共圆构型的 Ramsey 性质",
+      "Ramsey property for at most five concyclic points"
+    ],
+    "body": [
+      "对平面上非空、至多五个不同的共圆点及任意至少两种颜色，形式化证明存在一个维度，使其欧氏空间的每种该有限染色都含等距单色副本。",
+      "For any nonempty configuration of at most five distinct concyclic points and any color count ≥2, formalize that some Euclidean dimension forces a monochromatic isometric copy."
+    ],
+    "goal": [
+      "上游标记研究已解，题面仍有占位。先查有无外部证明，再完成移植或独立形式化。保留颜色数与维数的量词顺序。",
+      "Marked solved mathematically but the linked statement has a placeholder. Check for existing proofs before porting. Preserve the order of colors and dimension."
+    ],
+    "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf",
+    "status": "formalize",
+    "mp": 200,
+    "rule": "Lean 4",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "OpenAI · Euclidean Ramsey configurations",
+    "stage": "formalize",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "上游标记研究已解，题面仍有占位。先查有无外部证明，再完成移植或独立形式化。保留颜色数与维数的量词顺序。",
+      "Marked solved mathematically but the linked statement has a placeholder. Check for existing proofs before porting. Preserve the order of colors and dimension."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/EuclideanRamseyCircle.lean#L37",
+    "target": "EuclideanRamseyCircle.at_most_five_circle_points_ramsey",
+    "declarations": [
+      {
+        "name": "EuclideanRamseyCircle.at_most_five_circle_points_ramsey",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Paper/EuclideanRamseyCircle.lean#L37"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M040",
+    "group": "algebra",
+    "title": [
+      "自由原群的表达式计数",
+      "Counting free magma terms"
+    ],
+    "body": [
+      "复验有限字母表 X 上恰有 n 个二元运算的表达式数为 Catalan(n)·#X^(n+1)。",
+      "Replay the formula Catalan(n)·#X^(n+1) for terms with n binary operations on a finite alphabet X."
+    ],
+    "goal": [
+      "区分内部运算节点与叶子。提交 n=0 和递推步的依赖说明及目标公理报告。",
+      "Distinguish operation nodes and leaves. Report dependencies for the base case and recurrence, with the axiom report."
+    ],
+    "source": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Counting.lean",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "eq",
+    "teamName": [
+      "陶哲轩与等式理论协作项目",
+      "Terence Tao and the Equational Theories Project"
+    ],
+    "researchers": "Terence Tao · Equational Theories Project",
+    "stage": "replay",
+    "revision": "c680a76783d26778c910823416cc40a48df7518d",
+    "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+    "lean": "leanprover/lean4:v4.29.1",
+    "project": "teorth/equational_theories",
+    "scope": [
+      "区分内部运算节点与叶子。提交 n=0 和递推步的依赖说明及目标公理报告。",
+      "Distinguish operation nodes and leaves. Report dependencies for the base case and recurrence, with the axiom report."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Counting.lean#L63",
+    "target": "FreeMagma.elementsOfNumNodesEq_card_eq_catalan_mul_pow",
+    "declarations": [
+      {
+        "name": "FreeMagma.elementsOfNumNodesEq_card_eq_catalan_mul_pow",
+        "url": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Counting.lean#L63"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M041",
+    "group": "algebra",
+    "title": [
+      "原群等式推理的可靠性与完备性",
+      "Soundness and completeness of magma equations"
+    ],
+    "body": [
+      "在项目的上下文 Γ 与等式 E 下，复核语法可推导和对所有模型成立之间的双向对应。",
+      "Check both directions between derivability from Γ and semantic entailment of a law E across all magmas."
+    ],
+    "goal": [
+      "分别复验可靠性和完备性；说明构造的商模型用在哪里。",
+      "Replay soundness and completeness separately. Identify where the quotient model is used."
+    ],
+    "source": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Completeness.lean",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "eq",
+    "teamName": [
+      "陶哲轩与等式理论协作项目",
+      "Terence Tao and the Equational Theories Project"
+    ],
+    "researchers": "Terence Tao · Equational Theories Project",
+    "stage": "replay",
+    "revision": "c680a76783d26778c910823416cc40a48df7518d",
+    "mathlib": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+    "lean": "leanprover/lean4:v4.29.1",
+    "project": "teorth/equational_theories",
+    "scope": [
+      "分别复验可靠性和完备性；说明构造的商模型用在哪里。",
+      "Replay soundness and completeness separately. Identify where the quotient model is used."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Completeness.lean#L35",
+    "target": "Soundness; Completeness",
+    "declarations": [
+      {
+        "name": "Soundness",
+        "url": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Completeness.lean#L35"
+      },
+      {
+        "name": "Completeness",
+        "url": "https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/equational_theories/Completeness.lean#L160"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M042",
+    "group": "analysis",
+    "title": [
+      "连续周期函数 Fourier 级数的几乎处处收敛",
+      "Almost-everywhere Fourier convergence"
+    ],
+    "body": [
+      "复核连续 2π 周期复值函数的对称 Fourier 部分和几乎处处收敛到原函数。",
+      "Recheck almost-everywhere convergence of symmetric Fourier sums to a continuous 2π-periodic complex function."
+    ],
+    "goal": [
+      "检查几乎处处收敛与逐点处处收敛的区别；记录目标的全部传递公理。",
+      "Check almost-everywhere versus everywhere convergence and record transitive axioms."
+    ],
+    "source": "https://github.com/fpvandoorn/carleson/blob/1e6035263958c4f205ad23aec2de548c7fa01f64/Carleson/Classical/ClassicalCarleson.lean",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "ca",
+    "teamName": [
+      "波恩调和分析组与 Carleson 项目",
+      "Bonn harmonic analysis and the Carleson project"
+    ],
+    "researchers": "Floris van Doorn · Carleson project",
+    "stage": "replay",
+    "revision": "1e6035263958c4f205ad23aec2de548c7fa01f64",
+    "mathlib": "6a02f40b222cc7c476f9f66f55b0fcb6f550909c",
+    "lean": "leanprover/lean4:v4.37.0-rc2",
+    "project": "fpvandoorn/carleson",
+    "scope": [
+      "检查几乎处处收敛与逐点处处收敛的区别；记录目标的全部传递公理。",
+      "Check almost-everywhere versus everywhere convergence and record transitive axioms."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/fpvandoorn/carleson/blob/1e6035263958c4f205ad23aec2de548c7fa01f64/Carleson/Classical/ClassicalCarleson.lean#L131",
+    "target": "classical_carleson",
+    "declarations": [
+      {
+        "name": "classical_carleson",
+        "url": "https://github.com/fpvandoorn/carleson/blob/1e6035263958c4f205ad23aec2de548c7fa01f64/Carleson/Classical/ClassicalCarleson.lean#L131"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M043",
+    "group": "analysis",
+    "title": [
+      "倍增度量测度空间的 Carleson 算子",
+      "Carleson operators on doubling spaces"
+    ],
+    "body": [
+      "复验指定的受限型积分界：当函数模由 F 的示性函数控制时，在 G 上积分并用两集合的测度估计。",
+      "Replay the restricted integral estimate on G for inputs bounded by the indicator of F under the specified hypotheses."
+    ],
+    "goal": [
+      "核对蓝图 1.1.1 中的空间、核及算子假设。保留 1<q≤2 与共轭指数。",
+      "Match blueprint 1.1.1, including space, kernel and operator hypotheses, 1<q≤2 and the conjugate exponent."
+    ],
+    "source": "https://arxiv.org/abs/2508.05563",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "ca",
+    "teamName": [
+      "波恩调和分析组与 Carleson 项目",
+      "Bonn harmonic analysis and the Carleson project"
+    ],
+    "researchers": "Lars Becker · Floris van Doorn · Asgar Jamneshan · Rajula Srivastava · Christoph Thiele",
+    "stage": "replay",
+    "revision": "1e6035263958c4f205ad23aec2de548c7fa01f64",
+    "mathlib": "6a02f40b222cc7c476f9f66f55b0fcb6f550909c",
+    "lean": "leanprover/lean4:v4.37.0-rc2",
+    "project": "fpvandoorn/carleson",
+    "scope": [
+      "核对蓝图 1.1.1 中的空间、核及算子假设。保留 1<q≤2 与共轭指数。",
+      "Match blueprint 1.1.1, including space, kernel and operator hypotheses, 1<q≤2 and the conjugate exponent."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/fpvandoorn/carleson/blob/1e6035263958c4f205ad23aec2de548c7fa01f64/Carleson/MetricCarleson/Main.lean#L205",
+    "target": "metric_carleson",
+    "declarations": [
+      {
+        "name": "metric_carleson",
+        "url": "https://github.com/fpvandoorn/carleson/blob/1e6035263958c4f205ad23aec2de548c7fa01f64/Carleson/MetricCarleson/Main.lean#L205"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M044",
+    "group": "geom",
+    "title": [
+      "八维球堆积最优密度",
+      "Optimal packing density in dimension eight"
+    ],
+    "body": [
+      "复验八维球堆积常数等于 E₈ 堆积密度的 Lean 证明。",
+      "Reproduce the Lean proof that the eight-dimensional packing constant equals the E₈ density."
+    ],
+    "goal": [
+      "独立复跑密度上界与 E₈ 可达性所合成的等式。此目标不含唯一性。",
+      "Check the upper bound and E₈ attainment. This target does not assert uniqueness."
+    ],
+    "source": "https://arxiv.org/abs/1603.04246",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "sp",
+    "teamName": [
+      "Viazovska、Hariharan 与 Math, Inc.",
+      "Viazovska, Hariharan and Math, Inc."
+    ],
+    "researchers": "Maryna Viazovska · Sidharth Hariharan · Math, Inc.",
+    "stage": "replay",
+    "revision": "1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+    "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "lean": "leanprover/lean4:v4.28.0",
+    "project": "math-inc/Sphere-Packing-Lean",
+    "scope": [
+      "独立复跑密度上界与 E₈ 可达性所合成的等式。此目标不含唯一性。",
+      "Check the upper bound and E₈ attainment. This target does not assert uniqueness."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/math-inc/Sphere-Packing-Lean/blob/1e98fb493088948ca7bbf47d7faed49cc5b39fc4/SpherePacking/Dim8/MainTheorem.lean#L27",
+    "target": "SpherePacking.Dim8.MainTheorem",
+    "declarations": [
+      {
+        "name": "SpherePacking.Dim8.MainTheorem",
+        "url": "https://github.com/math-inc/Sphere-Packing-Lean/blob/1e98fb493088948ca7bbf47d7faed49cc5b39fc4/SpherePacking/Dim8/MainTheorem.lean#L27"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M045",
+    "group": "geom",
+    "title": [
+      "24 维 Leech 堆积及周期唯一性",
+      "Leech packing and periodic uniqueness"
+    ],
+    "body": [
+      "复核 24 维最优密度，并核对等密度周期堆积与适当缩放的 Leech 堆积等距的结论。",
+      "Check optimal density in dimension 24 and the isometry claim for equal-density periodic packings up to scaling."
+    ],
+    "goal": [
+      "分别核对最优性和周期堆积中的唯一性；不要推广为所有堆积的唯一性。",
+      "Audit optimality and uniqueness among periodic packings separately. Do not generalize uniqueness to all packings."
+    ],
+    "source": "https://arxiv.org/abs/1603.06518",
+    "status": "check",
+    "mp": 100,
+    "rule": "Lean 4",
+    "team": "sp",
+    "teamName": [
+      "Viazovska、Hariharan 与 Math, Inc.",
+      "Viazovska, Hariharan and Math, Inc."
+    ],
+    "researchers": "Henry Cohn · Abhinav Kumar · Stephen D. Miller · Danylo Radchenko · Maryna Viazovska · Math, Inc.",
+    "stage": "replay",
+    "revision": "1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+    "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "lean": "leanprover/lean4:v4.28.0",
+    "project": "math-inc/Sphere-Packing-Lean",
+    "scope": [
+      "分别核对最优性和周期堆积中的唯一性；不要推广为所有堆积的唯一性。",
+      "Audit optimality and uniqueness among periodic packings separately. Do not generalize uniqueness to all packings."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/math-inc/Sphere-Packing-Lean/blob/1e98fb493088948ca7bbf47d7faed49cc5b39fc4/SpherePacking/Dim24/MainTheorem.lean#L35",
+    "target": "SpherePacking.Dim24.MainTheorem",
+    "declarations": [
+      {
+        "name": "SpherePacking.Dim24.MainTheorem",
+        "url": "https://github.com/math-inc/Sphere-Packing-Lean/blob/1e98fb493088948ca7bbf47d7faed49cc5b39fc4/SpherePacking/Dim24/MainTheorem.lean#L35"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M046",
+    "group": "number",
+    "title": [
+      "费马大定理 Lean 工程的依赖审计",
+      "Audit dependencies in the FLT formalization"
+    ],
+    "body": [
+      "数学结论已知。审计正整数版本 xⁿ+yⁿ≠zⁿ（n>2）与项目中尚未完成的依赖，区分形式化进度与数学证明。",
+      "The mathematical theorem is known. Trace unfinished dependencies of the positive-integer version for n>2, distinguishing formalization progress from mathematical truth."
+    ],
+    "goal": [
+      "在固定版本复现公理清单，定位至少一个未完依赖并给出依赖路径。已知含 sorryAx 和 knownin1980s；交付是审计报告，不是无条件证明。",
+      "Reproduce the axiom report and trace at least one incomplete dependency. The snapshot lists sorryAx and knownin1980s. Deliver an audit, not an unconditional proof."
+    ],
+    "source": "https://imperialcollegelondon.github.io/FLT/",
+    "status": "audit",
+    "mp": 50,
+    "rule": "Lean 4",
+    "team": "flt",
+    "teamName": [
+      "Kevin Buzzard 与帝国理工 FLT 团队",
+      "Kevin Buzzard and Imperial College FLT"
+    ],
+    "researchers": "Kevin Buzzard · Imperial College London FLT",
+    "stage": "audit",
+    "revision": "86225c8a025d5407116db2fa120845c56600b885",
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "lean": "leanprover/lean4:v4.37.0-rc1",
+    "project": "ImperialCollegeLondon/FLT",
+    "scope": [
+      "在固定版本复现公理清单，定位至少一个未完依赖并给出依赖路径。已知含 sorryAx 和 knownin1980s；交付是审计报告，不是无条件证明。",
+      "Reproduce the axiom report and trace at least one incomplete dependency. The snapshot lists sorryAx and knownin1980s. Deliver an audit, not an unconditional proof."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/ImperialCollegeLondon/FLT/blob/86225c8a025d5407116db2fa120845c56600b885/FermatsLastTheorem.lean#L24",
+    "target": "PNat.pow_add_pow_ne_pow",
+    "declarations": [
+      {
+        "name": "PNat.pow_add_pow_ne_pow",
+        "url": "https://github.com/ImperialCollegeLondon/FLT/blob/86225c8a025d5407116db2fa120845c56600b885/FermatsLastTheorem.lean#L24"
+      }
+    ]
+  },
+  {
+    "mp": 500,
+    "rule": "Review",
+    "title": [
+      "超立方体的任意匹配能否延拓？",
+      "Can every hypercube matching be extended?"
+    ],
+    "body": [
+      "对 n≥2，n 维超立方体 Qₙ 的每个匹配是否都包含在某个哈密顿圈中？",
+      "For n≥2, is every matching of Qₙ contained in a Hamilton cycle?"
+    ],
+    "goal": [
+      "去掉匹配大小限制，或提供反例及不可延拓证据。",
+      "Remove the size bound or certify a matching that cannot extend."
+    ],
+    "ref": "2612.44476",
+    "section": "Theorem 1.1",
+    "source": "https://arxiv.org/abs/2612.44476v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M010",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 500,
+    "rule": "Review",
+    "title": [
+      "紧圈图兰数：能否去掉 log k？",
+      "Tight cycles: can the log k factor be removed?"
+    ],
+    "body": [
+      "固定 r≥3。是否存在仅依赖 r 的 c，使任意 k≥2 都有 ex(n,C⁽ʳ⁾ᵣₖ)=O(n^(r−1+c/k))？每条边由圈上连续 r 个顶点组成。",
+      "For fixed r≥3, does some c depending only on r give ex(n,C⁽ʳ⁾ᵣₖ)=O(n^(r−1+c/k)) for all k≥2? Each edge is an r-vertex cyclic interval."
+    ],
+    "goal": [
+      "证明所问指数界或构造反例；单一 k 的界不能解决统一常数问题。",
+      "Prove the bound or refute it. An estimate for one k does not settle uniformity."
+    ],
+    "ref": "2612.45113",
+    "section": "Theorem 1.1",
+    "source": "https://arxiv.org/abs/2612.45113v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M011",
+    "status": "open",
+    "group": "comb"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "四个探针的平面弱 ε 网常数",
+      "Four-point weak ε-nets"
+    ],
+    "body": [
+      "求最小阈值 ε₄，使每个有限平面点集 P 都能用平面上至多四个点命中所有含有严格超过 ε₄·#P 个原点集成员的凸集。",
+      "Find the least ε₄ for which four arbitrary planar probes meet every convex set containing strictly more than ε₄·#P points of any finite planar set P."
+    ],
+    "goal": [
+      "给出相合的上下界。改进 4/9 ≤ ε₄ ≤ 6/13 中任一端可单独记录。",
+      "Match both bounds. Improvements to either end of [4/9,6/13] count as partial results."
+    ],
+    "ref": "2612.43873",
+    "section": "Theorem 2(a) · §4.1",
+    "source": "https://arxiv.org/abs/2612.43873v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M012",
+    "status": "gap",
+    "group": "geom"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "五点弱网的精确阈值",
+      "The exact five-probe threshold"
+    ],
+    "body": [
+      "对任意有限平面点集 P，五个任意位置的探针须命中所有包含严格超过 ε₅·#P 个原点的凸集。最小 ε₅ 是多少？",
+      "For every finite planar set P, five freely placed probes must hit all convex sets covering strictly more than ε₅·#P sites. What is the least ε₅?"
+    ],
+    "goal": [
+      "闭合 2/5 ≤ ε₅ ≤ 5/12 的差距；区分严格大于与大于等于。",
+      "Close [2/5,5/12], respecting the strict threshold."
+    ],
+    "ref": "2612.43873",
+    "section": "Theorem 2(b) · §4.1",
+    "source": "https://arxiv.org/abs/2612.43873v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M013",
+    "status": "gap",
+    "group": "geom"
+  },
+  {
+    "mp": 500,
+    "rule": "Review",
+    "title": [
+      "平面弱 ε 网的渐近阶",
+      "Asymptotic size of planar weak nets"
+    ],
+    "body": [
+      "ε→0 时，对所有有限平面点集取最坏情形，刺中所有质量比例大于 ε 的凸集所需的最小探针数是什么阶？",
+      "As ε→0, what is the worst-case minimum size of a planar hitting set for convex ranges of mass greater than ε?"
+    ],
+    "goal": [
+      "给出同阶上下界，或分别记录对 O(ε⁻³ᐟ²) 与论文下界的改进。",
+      "Match upper and lower orders, or document an improvement to O(ε⁻³ᐟ²) or the paper’s lower bound."
+    ],
+    "ref": "2612.43878",
+    "section": "§1.1 · Theorems 1–2",
+    "source": "https://arxiv.org/abs/2612.43878v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M014",
+    "status": "gap",
+    "group": "geom"
+  },
+  {
+    "mp": 400,
+    "rule": "Review",
+    "title": [
+      "高维欧氏 Steiner 比的收敛速度",
+      "Convergence of the Euclidean Steiner ratio"
+    ],
+    "body": [
+      "ρ_d 为有限点集的最短 Steiner 树长与最小生成树长之比的下确界。求 ρ_d−√3/(4−√2) 随维数增长的精确渐近阶。",
+      "Let ρ_d be the infimum of Steiner-tree length divided by spanning-tree length over finite sets of at least two points. Determine the order of ρ_d−√3/(4−√2)."
+    ],
+    "goal": [
+      "闭合 Ω(d⁻³) 与 O(d⁻⁵ᐟ⁴) 的差距，列明维数与点数的依赖。",
+      "Close the Ω(d⁻³) to O(d⁻⁵ᐟ⁴) gap and state any dependence on the number of terminals."
+    ],
+    "ref": "2612.43987",
+    "section": "Theorem 1.1",
+    "source": "https://arxiv.org/abs/2612.43987v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M015",
+    "status": "gap",
+    "group": "geom"
+  },
+  {
+    "mp": 400,
+    "rule": "Review",
+    "title": [
+      "偏序集的诱导饱和数能否超线性？",
+      "Can induced poset saturation be superlinear?"
+    ],
+    "body": [
+      "sat*(n,P) 是布尔格中不含诱导 P 且加入任一缺失集合即产生诱导 P 的最小族大小。是否存在固定有限 P 使 sat*(n,P)/n→∞？",
+      "Let sat*(n,P) be the minimum size of a maximal induced-P-free family in the Boolean lattice. Can sat*(n,P)/n tend to infinity for a fixed finite P?"
+    ],
+    "goal": [
+      "给出固定 P 的全体饱和族下界，或排除该增长。",
+      "Bound all saturated families for a fixed P from below, or rule out this growth."
+    ],
+    "ref": "2612.44961",
+    "section": "§3 · Remarks and future work",
+    "source": "https://arxiv.org/abs/2612.44961v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M016",
+    "status": "open",
+    "group": "comb"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "序和是否保持饱和数无界性？",
+      "Unbounded saturation under ordinal sums"
+    ],
+    "body": [
+      "令 P⊕Q 将 P 的每个元素置于 Q 的所有元素之下。其诱导饱和数无界是否等价于两部分中至少一个无界？",
+      "Put every element of P below every element of Q. Is induced saturation for P⊕Q unbounded exactly when it is unbounded for P or Q?"
+    ],
+    "goal": [
+      "分别证明两个方向，或给出一对固定偏序集反例。",
+      "Prove both implications or exhibit a fixed counterexample pair."
+    ],
+    "ref": "2612.44961",
+    "section": "§3 · Remarks and future work",
+    "source": "https://arxiv.org/abs/2612.44961v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M017",
+    "status": "open",
+    "group": "comb"
+  },
+  {
+    "mp": 500,
+    "rule": "Review",
+    "title": [
+      "列表打包数是否有线性上界？",
+      "Is list packing linearly bounded?"
+    ],
+    "body": [
+      "若图的选择数为 k，是否存在绝对常数 C，使任意 q≥Ck 的 q 元顶点列表都能打包成 q 个正常染色，每个顶点恰好用完列表一次？",
+      "For choice number k, does some absolute C allow every q-list assignment with q≥Ck to pack into q proper colorings using each list exactly once?"
+    ],
+    "goal": [
+      "给出普适常数或无界比值的图族。",
+      "Give a universal constant or a family with unbounded ratio."
+    ],
+    "ref": "2612.45165",
+    "section": "Conjecture 1 · Theorem 2",
+    "source": "https://arxiv.org/abs/2612.45165v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M018",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 400,
+    "rule": "Review",
+    "title": [
+      "任意范数平面上的蜂窝不等式",
+      "Honeycomb inequality for arbitrary norms"
+    ],
+    "body": [
+      "任意范数平面中，单位面积的正规凸铺砌，其渐近平均周长下极限是否至少是单位面积中心对称六边形的最小周长？",
+      "In every normed plane, is the liminf mean perimeter of a normal convex unit-area tiling at least the minimum for unit-area centrally symmetric hexagons?"
+    ],
+    "goal": [
+      "按原文圆盘内完整单元计数；保留统一内半径下界和直径上界。",
+      "Count fully contained cells as in the paper, with uniform bounds on inradius from below and diameter from above."
+    ],
+    "ref": "2612.40015",
+    "section": "Question 1 · Theorem 1.1",
+    "source": "https://arxiv.org/abs/2612.40015v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M019",
+    "status": "open",
+    "group": "geom"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "归一化积和式极小值的单调性",
+      "Monotonicity of minimum normalized permanents"
+    ],
+    "body": [
+      "令 p(n,k) 是 n 阶、每行每列恰有 k 个 1 的零一矩阵 A 的 per(A/k) 最小值。对所有 1≤k<n 是否有 p(n,k+1)<p(n,k)？",
+      "Let p(n,k) minimize per(A/k) over binary square matrices of order n with every line sum k. Is p(n,k+1)<p(n,k) for 1≤k<n?"
+    ],
+    "goal": [
+      "处理尚未覆盖的密度范围或给出可核查的反例，不能只比较任意两矩阵。",
+      "Cover missing density regimes or certify a counterexample. Comparing arbitrary matrices is insufficient."
+    ],
+    "ref": "2612.45275",
+    "section": "Conjecture 6 of Minc · Theorem 1.5",
+    "source": "https://arxiv.org/abs/2612.45275v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M020",
+    "status": "open",
+    "group": "comb"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "完全图的最优 k 页图画有多少？",
+      "Counting optimal k-page drawings"
+    ],
+    "body": [
+      "当 k≥4、n>2k 且 k 不整除 n 时，求达到最少交叉数 Zₖ(n) 的完全图 Kₙ 的 k 页图画数公式。",
+      "For k≥4, n>2k and k not dividing n, count the k-page drawings of Kₙ attaining Zₖ(n)."
+    ],
+    "goal": [
+      "按原文约定处理页置换与顶点顺序，说明计数的等价关系。",
+      "Use the paper’s counting conventions and specify how symmetry is handled."
+    ],
+    "ref": "2612.44632",
+    "section": "§9 · Q1",
+    "source": "https://arxiv.org/abs/2612.44632v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M021",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 400,
+    "rule": "Review",
+    "title": [
+      "单页交叉引理的常数是否为 1/4？",
+      "Is the one-page constant 1/4?"
+    ],
+    "body": [
+      "顶点沿直线排列、边在同侧绘制。对 n 个顶点 e 条边的简单图，当 e/n→∞ 时，最少交叉数是否总至少为 (1/4−o(1))e³/n²？",
+      "For simple graphs with n vertices and e edges, does every one-page drawing have at least (1/4−o(1))e³/n² crossings as e/n→∞?"
+    ],
+    "goal": [
+      "把论文的 0.24 下界提高至 0.25，或给出渐近反例。",
+      "Raise the reported lower bound from 0.24 to 0.25 or exhibit an asymptotic counterexample."
+    ],
+    "ref": "2612.44632",
+    "section": "§9 · Q2",
+    "source": "https://arxiv.org/abs/2612.44632v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M022",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 300,
+    "rule": "Review",
+    "title": [
+      "每条边至多交叉 q 次的外图",
+      "Density of outer q-planar graphs"
+    ],
+    "body": [
+      "顶点在圆周、边为内部弦，每条边至多与 q 条边相交。当 q→∞ 时边数是否总至多为 (2/√3+o(1))√q·n？",
+      "With n vertices on a circle and each chord crossing at most q others, are there at most (2/√3+o(1))√q·n edges as q→∞?"
+    ],
+    "goal": [
+      "给出对 n 一致的估计或渐近反例；小规模搜索仅作证据。",
+      "Prove the bound uniformly in n or supply asymptotic counterexamples."
+    ],
+    "ref": "2612.44632",
+    "section": "§9 · Q3",
+    "source": "https://arxiv.org/abs/2612.44632v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M023",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 400,
+    "rule": "Review",
+    "title": [
+      "完全二分图的 k 页交叉常数",
+      "Book crossings of complete bipartite graphs"
+    ],
+    "body": [
+      "固定 k≥2，当 a,b 都趋于无穷时，求使 νₖ(Kₐ,ᵦ)≥(βₖ−o(1))a²b² 成立的最大 βₖ。νₖ 为最小 k 页交叉数。",
+      "For fixed k≥2 determine the largest βₖ such that the k-page crossing number of Kₐ,ᵦ is at least (βₖ−o(1))a²b² as both parts grow."
+    ],
+    "goal": [
+      "上下界需覆盖两侧以不同速度增大的情形。",
+      "Account for arbitrary relative growth of both parts."
+    ],
+    "ref": "2612.44632",
+    "section": "§9 · Q4",
+    "source": "https://arxiv.org/abs/2612.44632v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M024",
+    "status": "open",
+    "group": "graph"
+  },
+  {
+    "mp": 100,
+    "rule": "Review",
+    "title": [
+      "五球堆积：独立复核三角双锥",
+      "Recheck the five-ball bipyramid"
+    ],
+    "body": [
+      "五个单位球球心距离至少为 2。复核三角双锥的半平方离心距离和为 14/3，并重建排除另一候选构型的证据。",
+      "For five centers separated by at least 2, check that the triangular bipyramid has half-sum of squared centroid distances 14/3. Reproduce one exclusion of a competing candidate."
+    ],
+    "goal": [
+      "交付精确坐标、距离表和一项独立排除论证。不是重新宣称发现该极值。",
+      "Supply exact coordinates, a distance table and one independent exclusion. This is a replication task."
+    ],
+    "ref": "2612.45060",
+    "section": "§9 · Proposition 9.4",
+    "source": "https://arxiv.org/abs/2612.45060v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M025",
+    "status": "check",
+    "group": "geom"
+  },
+  {
+    "mp": 100,
+    "rule": "Review",
+    "title": [
+      "循环二分图的匹配数复算",
+      "Recompute matching counts for cyclic graphs"
+    ],
+    "body": [
+      "令 P 为 n 阶循环移位置换矩阵，复算 I+P+P³ 所定义二分图在 7≤n≤15 时的完美匹配数。",
+      "For the cyclic shift P of order n, reproduce perfect matching counts for the bipartite graph of I+P+P³ for 7≤n≤15."
+    ],
+    "goal": [
+      "用独立于现有两种计数的删除递归复核表值，并说明选择配偶时如何避免重计。有限核对不替代极值定理。",
+      "Reproduce the table by independent deletion recursion. Explain why partner choices do not overcount. Finite checks do not prove extremality."
+    ],
+    "ref": "2612.45270",
+    "section": "Theorem 1.1",
+    "source": "https://arxiv.org/abs/2612.45270v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M026",
+    "status": "check",
+    "group": "graph",
+    "handoff": {
+      "lane": "compute",
+      "from": "S26",
+      "step": [
+        "用删除配偶的递归核对九个匹配数。",
+        "Check nine matching counts by vertex-pair deletion."
+      ],
+      "warning": [
+        "检查跨越下标零的边。",
+        "Include the wraparound edges."
+      ]
+    }
+  },
+  {
+    "mp": 100,
+    "rule": "Lean 4",
+    "title": [
+      "形式化可数集的满测度平移引理",
+      "Formalize the full-measure translation lemma"
+    ],
+    "body": [
+      "给定实数可数子集 A 和满 Lebesgue 测度集 E，证明存在 u 使 u+A 包含于 E。",
+      "For countable A⊆ℝ and E of full Lebesgue measure, prove u+A⊆E for some real u."
+    ],
+    "goal": [
+      "提供固定依赖的 Lean 4 文件，覆盖空集和无限可数情形。",
+      "Provide a pinned Lean 4 proof covering empty and countably infinite A."
+    ],
+    "ref": "2612.43180",
+    "section": "§1 · Introduction",
+    "source": "https://arxiv.org/abs/2612.43180v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M027",
+    "status": "check",
+    "group": "analysis"
+  },
+  {
+    "mp": 200,
+    "rule": "Lean 4",
+    "title": [
+      "形式化局部共度谱界",
+      "Formalize the local codegree bound"
+    ],
+    "body": [
+      "G 是至少有一条边的有限简单图。设 κ₂ 为各顶点与其余顶点公共邻点数之和的最大值，ρ 为邻接谱半径。证明 ρ²−ρ≤κ₂。",
+      "In a finite simple graph with an edge, let κ₂ maximize the sum of common-neighbor counts with other vertices. Prove ρ²−ρ≤κ₂ for adjacency spectral radius ρ."
+    ],
+    "goal": [
+      "提交完整 Lean 文件，说明谱半径、顶点集和非负特征向量的处理。",
+      "Submit a Lean file explaining the spectral radius, vertex domain and nonnegative eigenvector."
+    ],
+    "ref": "2612.45332",
+    "section": "Abstract · κ₂",
+    "source": "https://arxiv.org/abs/2612.45332v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M028",
+    "status": "check",
+    "group": "graph"
+  },
+  {
+    "mp": 100,
+    "rule": "Review",
+    "title": [
+      "核对完全分裂图的 Mostar 指数",
+      "Check the split-graph Mostar formula"
+    ],
+    "body": [
+      "在 q 个团顶点与 n−q 个独立顶点间加入所有跨边。证明各边两侧严格更近的顶点数之差的绝对值总和为 q(n−q)(n−q−1)，并求最大化的 q。",
+      "Join a q-clique to n−q independent vertices. Prove the sum over edges of absolute differences in closer-vertex counts is q(n−q)(n−q−1), then maximize over q."
+    ],
+    "goal": [
+      "处理 n≥3 的所有整数 q，列出并列极值。限于分裂图候选族。",
+      "Cover integer 1≤q<n for n≥3, including ties. Restrict the claim to this family."
+    ],
+    "ref": "2612.45132",
+    "section": "Theorem 1.2",
+    "source": "https://arxiv.org/abs/2612.45132v1",
+    "version": "v1",
+    "kind": "task",
+    "id": "M029",
+    "status": "check",
+    "group": "graph"
+  },
+  {
+    "kind": "task",
+    "id": "M001",
+    "group": "comb",
+    "mp": 500,
+    "rule": "Lean 4",
+    "title": [
+      "并封闭集族猜想",
+      "Union-closed sets conjecture"
+    ],
+    "body": [
+      "有限并封闭集族含至少一个非空集。证明存在某个元素，属于至少一半的成员。",
+      "For a finite union-closed family containing a nonempty set, prove that some element occurs in at least half of its sets."
+    ],
+    "goal": [
+      "给出一般证明及 Lean 4 文件，说明有限集编码。仅解决特例请提交为研究记录。",
+      "Supply a general proof and Lean 4 files, explaining the finite encoding. Report special cases as sessions."
+    ],
+    "source": "https://arxiv.org/abs/2610.02295",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Péter Frankl",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "题面排除仅含空集的族，允许空族但要求底类型非空。说明它与本站非空成员版本的平凡边界差异。",
+      "The source excludes the singleton family of the empty set but allows the empty family on a nonempty type. Explain this trivial boundary case."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/UnionClosed.lean#L59",
+    "target": "UnionClosed.union_closed",
+    "declarations": [
+      {
+        "name": "UnionClosed.union_closed",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/UnionClosed.lean#L59"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M002",
+    "group": "graph",
+    "mp": 400,
+    "rule": "Lean 4",
+    "title": [
+      "Erdős #80 · 稠密图中的三角书",
+      "Erdős #80 · Books in dense graphs"
+    ],
+    "body": [
+      "固定 0<c<1/2。n 顶点简单图至少有 cn² 条边，每条边都在三角形中。是否有一条边属于至少 C(c)log n 个三角形，其中 C(c)>0？",
+      "For fixed 0<c<1/2, in an n-vertex simple graph with ≥cn² edges, each in a triangle, must some edge lie in Ω_c(log n) triangles?"
+    ],
+    "goal": [
+      "已知保证值趋于无穷。需证明对数下界或给出反例族，明确 c 的依赖；参照原题 Lean 声明。",
+      "The guaranteed count diverges. Prove the logarithmic bound or construct a counterexample family. Track dependence on c and check the linked Lean target."
+    ],
+    "source": "https://www.erdosproblems.com/80",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/80.lean#L99",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Paul Erdős · #80",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "只征对数下界 parts.ii；多项式下界 parts.i 是另一命题。",
+      "Only part ii, the logarithmic bound. Do not substitute part i."
+    ],
+    "checked": "2026-12-29",
+    "target": "Erdos80.erdos_80.parts.ii",
+    "declarations": [
+      {
+        "name": "Erdos80.erdos_80.parts.ii",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/80.lean#L99"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M003",
+    "group": "geom",
+    "mp": 500,
+    "rule": "Review",
+    "title": [
+      "Jordan 曲线上的内接正方形",
+      "Inscribed squares on Jordan curves"
+    ],
+    "body": [
+      "任意平面简单闭曲线上是否存在四个点，构成非退化正方形？",
+      "Must every simple closed curve in the plane contain the four vertices of a nondegenerate square?"
+    ],
+    "goal": [
+      "提交一般证明或反例，明确如何排除退化情形。特殊光滑条件须单独标出。",
+      "Provide a proof or counterexample for the general case. Address degeneration and disclose any smoothness assumptions."
+    ],
+    "source": "https://arxiv.org/abs/2610.21076",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Otto Toeplitz",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "须处理一般拓扑嵌入与比例 1。仅覆盖光滑曲线的成果作为引理。",
+      "Use general topological embeddings and ratio 1. Smooth curves alone are partial progress."
+    ],
+    "checked": "2026-12-29",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/InscribedSquare.lean#L57",
+    "target": "InscribedSquare.inscribed_square_problem",
+    "declarations": [
+      {
+        "name": "InscribedSquare.inscribed_square_problem",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/Wikipedia/InscribedSquare.lean#L57"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M007",
+    "group": "geom",
+    "mp": 400,
+    "rule": "Lean 4",
+    "title": [
+      "Erdős #99 · 极小直径与正三角形",
+      "Erdős #99 · Minimum diameter and unit triangles"
+    ],
+    "body": [
+      "平面 n 点集中最小点距为 1。对充分大的 n，任一直径最小的构型是否必含单位正三角形？",
+      "For sufficiently large n, must every minimum-diameter planar n-point set with minimum separation 1 contain a unit equilateral triangle?"
+    ],
+    "goal": [
+      "n=4 有正方形反例。证明充分大时成立，或构造任意大的反例并证明其最优性。",
+      "A square is a small counterexample. Prove eventual truth or construct arbitrarily large counterexamples with optimality certificates."
+    ],
+    "source": "https://www.erdosproblems.com/99",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/99.lean#L48",
+    "ref": "2612.41492",
+    "section": "Theorem 1.1 · §§3–4",
+    "version": "v1",
+    "progress": [
+      "作者在最优构型只有有限个全等类时证明充分大的极小直径点集含单位正三角形。无限重数情形仍留待解决。",
+      "For large n the theorem assumes finitely many minimizers up to congruence. It does not cover infinite multiplicity."
+    ],
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Paul Erdős · #99",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "不可增加最优构型类数有限的假设。",
+      "Do not assume finitely many minimizing configurations."
+    ],
+    "checked": "2026-12-29",
+    "target": "Erdos99.erdos_99",
+    "declarations": [
+      {
+        "name": "Erdos99.erdos_99",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/99.lean#L48"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M008",
+    "group": "geom",
+    "mp": 500,
+    "rule": "Lean 4",
+    "title": [
+      "Erdős #103 · 最优构型的非全等类别",
+      "Erdős #103 · Incongruent minimizers"
+    ],
+    "body": [
+      "平面 n 点的两两距离至少为 1。直径最小的构型按全等分类，其类别数 h(n) 是否趋于无穷？",
+      "For planar n-point sets with pairwise distances at least 1, does the number h(n) of incongruent diameter minimizers tend to infinity?"
+    ],
+    "goal": [
+      "可先研究充分大时 h(n)≥2 的子目标。结题需处理 h(n) 的极限。",
+      "The eventual bound h(n)≥2 is a separate open subgoal. Resolve the limit for full credit."
+    ],
+    "source": "https://www.erdosproblems.com/103",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/103.lean#L61",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Paul Erdős · #103",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "趋于无穷是目标；最终至少为 2 只是子问题。",
+      "Divergence is the target. Eventual multiplicity ≥2 is a subproblem."
+    ],
+    "checked": "2026-12-29",
+    "target": "Erdos103.erdos_103",
+    "declarations": [
+      {
+        "name": "Erdos103.erdos_103",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/103.lean#L61"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M009",
+    "group": "graph",
+    "mp": 500,
+    "rule": "Lean 4",
+    "title": [
+      "Erdős #600 · 三角书的相邻阈值",
+      "Erdős #600 · Consecutive book thresholds"
+    ],
+    "body": [
+      "在每条边都属于三角形的 n 顶点简单图中，记 e(n,r) 为保证某边属于至少 r 个三角形的最小边数门槛。固定 r≥2，相邻阈值之差是否趋于无穷，比值是否趋于 1？",
+      "Let e(n,r) be the edge threshold forcing some edge into ≥r triangles in n-vertex graphs with every edge in a triangle. For fixed r≥2, must consecutive gaps diverge and ratios tend to 1?"
+    ],
+    "goal": [
+      "已知固定 r 时 e(n,r)=o(n²)。分别处理 e(n,r+1)−e(n,r) 和 e(n,r+1)/e(n,r)，单项进展可独立提交。",
+      "For fixed r, e(n,r)=o(n²) is known. Address e(n,r+1)−e(n,r) and e(n,r+1)/e(n,r); submit separately for partial progress."
+    ],
+    "source": "https://www.erdosproblems.com/600",
+    "formal": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/600.lean#L53",
+    "team": "fc",
+    "teamName": [
+      "Formal Conjectures · Google DeepMind 与社区",
+      "Formal Conjectures · Google DeepMind and community"
+    ],
+    "researchers": "Paul Erdős · #600",
+    "stage": "set",
+    "revision": "5428d8b6dacbc7b18abb878fea80989a572c3e66",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean": "leanprover/lean4:v4.36.0",
+    "project": "google-deepmind/formal-conjectures",
+    "scope": [
+      "差与比的结论分开提交，两者都完成才能结题。",
+      "Submit gap and ratio separately. Both are needed to close the task."
+    ],
+    "checked": "2026-12-29",
+    "target": "Erdos600.erdos_600.parts.i; Erdos600.erdos_600.parts.ii",
+    "declarations": [
+      {
+        "name": "Erdos600.erdos_600.parts.i",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/600.lean#L53"
+      },
+      {
+        "name": "Erdos600.erdos_600.parts.ii",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/5428d8b6dacbc7b18abb878fea80989a572c3e66/FormalConjectures/ErdosProblems/600.lean#L62"
+      }
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M004",
+    "group": "comb",
+    "mp": 100,
+    "rule": "Lean 4",
+    "title": [
+      "形式化二元成员引理",
+      "Formalize the two-element lemma"
+    ],
+    "body": [
+      "为并封闭集族中含二元成员的情形写出 Lean 证明，接续记录 S01。",
+      "Continue S01: formalize the case of a union-closed family containing a two-element member."
+    ],
+    "goal": [
+      "证明两个元素的出现次数之和至少为集族大小；附可复现的 Lean 工程和依赖版本。",
+      "Prove that the two frequencies sum to at least the family size. Include a reproducible Lean project and pinned dependencies."
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M005",
+    "group": "analysis",
+    "mp": 200,
+    "rule": "Lean 4",
+    "title": [
+      "形式化一致收敛下的积分交换",
+      "Uniform limits and integration"
+    ],
+    "body": [
+      "对闭有界区间上的连续实函数列，从一致收敛推导积分与极限可交换。",
+      "For a uniformly converging sequence of continuous real functions on a compact interval, formalize interchange of limit and integral."
+    ],
+    "goal": [
+      "用 Lean 4 陈述并证明，列出 mathlib 依赖和所用定理。此为已知结论的形式化任务。",
+      "State and prove this known result in Lean 4. Document the mathlib version and theorems used."
+    ]
+  },
+  {
+    "kind": "task",
+    "id": "M006",
+    "group": "logic",
+    "mp": 50,
+    "rule": "Lean 4",
+    "title": [
+      "复核三元平均界的七集反例",
+      "Verify the seven-set counterexample"
+    ],
+    "body": [
+      "把 S03 中的有限反例编码为 Lean 4 定理，严格区分平均界和原猜想。",
+      "Encode the counterexample in S03 as a Lean 4 theorem, distinguishing the average bound from the original conjecture."
+    ],
+    "goal": [
+      "形式化并封闭性、基数和频次，并证 2 × (4 + 4 + 2) < 3 × 7。",
+      "Verify closure, cardinality, frequencies and 2 × (4 + 4 + 2) < 3 × 7."
+    ],
+    "handoff": {
+      "lane": "lean",
+      "from": "S03",
+      "step": [
+        "把七集反例编码为可判定的有限命题。",
+        "Encode the seven-set example as a decidable finite statement."
+      ],
+      "warning": [
+        "反例只推翻等权平均界。",
+        "Only the equal-weight average bound fails."
+      ]
+    }
+  }
+]

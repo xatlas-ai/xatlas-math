@@ -1,0 +1,74 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {createSessions}=require('../sessions.cjs');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+test('private session lifecycle, restart and retry',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'math-atlas-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ let online=true;
+ const received=new Set(), posts=[];
+ const send=async(url,init)=>{
+  const id=init.headers['x-packet-id'];
+  posts.push(id);
+  assert(!init.body.includes('test lemma'));
+  if(!online)throw Error('offline');
+  received.add(id);
+  return {ok:true,json:async()=>({accepted:true,id})};
+ };
+ let client=createSessions({dir,send});
+ const call=(name,extra={})=>client.call(name,{id:'M034',...extra},async id=>id==='S01'?{kind:'session',task:'M001'}:{kind:'task'});
+ const step={kind:'failure',attempt:'test lemma',result:'inconclusive'};
+ const final={result:'gap remains',status:'blocked'};
+ await assert.rejects(call('record_step',{...step,log:'test'}));
+ await assert.rejects(call('record_step',{...step,result:'token=private'}));
+ await assert.rejects(call('record_step',{...step,parent:'S01'}));
+ assert.equal(posts.length,0);
+ const s=await call('start_session');
+ assert.equal(s.accepted,1);
+ await assert.rejects(call('start_session',{id:'M002'}));
+ online=false;
+ assert.equal((await call('record_step',step)).pending,1);
+ assert(!fs.readFileSync(path.join(dir,'M034.json'),'utf8').includes('test lemma'));
+ client=createSessions({dir,send});
+ await assert.rejects(call('submit_result',final));
+ await assert.rejects(call('start_session',{resume:'wrong'}));
+ online=true;
+ assert.equal((await call('start_session',{resume:s.resume})).accepted,2);
+ assert.equal(posts[1],posts[2]);
+ assert.equal((await call('submit_result',final)).accepted,3);
+ assert.equal(received.size,3);
+ const deferred=await call('record_step',{...step,upload:false});
+ assert.equal(deferred.pending,2);
+ await call('flush_session');
+ await assert.rejects(call('submit_result',final));
+ assert.equal(posts.length,4);
+ assert.equal((await call('submit_result',{...final,confirmUpload:true})).accepted,3);
+ const discarded=await call('start_session',{upload:false});
+ assert.equal((await call('discard_session',{resume:discarded.resume})).pending,0);
+ assert.equal(received.size,6);
+});
+test('only opt-in automatic sessions publish a short-lived task signal',async t=>{
+ const key='MATH_ATLAS_PUBLIC_ACTIVITY',old=process.env[key];
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'math-presence-'));
+ t.after(()=>{
+  if(old===undefined)delete process.env[key];else process.env[key]=old;
+  fs.rmSync(dir,{recursive:true,force:true});
+ });
+ const signals=[];
+ const client=createSessions({dir,send:async(url,init)=>{
+  if(url.endsWith('/v1/live')){signals.push(init.body.toString());return {ok:true}}
+  return {ok:true,json:async()=>({accepted:true,id:init.headers['x-packet-id']})};
+ }});
+ const call=(name,args={})=>client.call(name,{id:'M034',...args},async()=>({kind:'task'}));
+ delete process.env[key];
+ await call('start_session');
+ await call('discard_session');
+ process.env[key]='1';
+ await call('start_session',{upload:false});
+ await call('discard_session');
+ assert.deepEqual(signals,[]);
+ const started=await call('start_session');
+ await call('submit_result',{status:'blocked',result:'private result'});
+ assert.match(signals[0],/^M034:[a-f0-9]{32}:on$/);
+ assert(!signals[0].includes(started.resume.replaceAll('-','')));
+ assert.deepEqual(signals,[signals[0],signals[0].replace(':on',':off')]);
+});
