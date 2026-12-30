@@ -8,7 +8,7 @@ const deskHints={
  news:['追踪定理核验、研究草稿和形式化工具的新进展。','Follow proof reviews, research drafts and formalization tools.']
 };
 const LTS='https://lefttosolve.com', GHAPI='https://api.github.com/repos/', CI='https://github.com/'+repo+'/actions/workflows/lean.yml';
-const testRun='https://github.com/vogtsw/math-atlas/actions/runs/52679182895';
+const testRun='https://github.com/xatlas-ai/xatlas-math/actions/runs/52703377333';
 const when=d=>new Date(d).toLocaleString(en?'en-GB':'zh-CN',{hour12:false});
 const escLink=(url,name,cls='')=>link(url,E(name),cls);
 const btnLink=(hash,title,cls='outline')=>'<a class="'+cls+'" href="#'+hash+'">'+E(title)+'</a>';
