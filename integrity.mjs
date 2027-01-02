@@ -17,6 +17,6 @@ export function verifyInstallation(base=import.meta.url){
    if(name==='integrity.json')continue;
    if(createHash('sha256').update(read(name)).digest('hex')!==files[name])throw Error();
   }
-  return '2.19.1';
+  return '2.20.0';
  }catch{throw Error('AA_INTEGRITY_FAILED: Reinstall a signed math Atlas package.')}
 }

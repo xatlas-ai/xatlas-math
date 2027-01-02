@@ -1,6 +1,6 @@
 {
   "name": "math-atlas-community",
-  "version": "2.19.1",
+  "version": "2.20.0",
   "private": true,
   "bin": {
     "math-atlas": "mcp.cjs"

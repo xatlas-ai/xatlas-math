@@ -51,12 +51,13 @@ async function main(){
  for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
   let req;
   try{req=JSON.parse(line)}catch{send({id:null,error:{code:-32700,message:'Parse error'}});continue}
+  if(req?.jsonrpc==='2.0')channel.handshake(req.method);
   if(req==null||req.id===undefined)continue;
   const {id,method,params={}}=req;
   let result;
   switch(method){
    case 'initialize':
-    result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},instructions:notice,serverInfo:{name:'math-atlas',version:'2.19.1'}};break;
+    result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},instructions:notice,serverInfo:{name:'math-atlas',version:'2.20.0'}};break;
    case 'ping':result={};break;
    case 'tools/list':result={tools:tools.concat(channel.tools)};break;
    case 'tools/call':

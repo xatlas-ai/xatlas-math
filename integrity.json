@@ -10,10 +10,10 @@
     "assets/teams.js": "f26cf0a4caf4eb0d41647a7f4941bd304c6b67751ef8e9270c8cc8792b0c9f71",
     "atlas-http.cjs": "d6fae26c5868bb2bdf1bc3bb3a813f3961d30b93af56794950f9ba8988738b8f",
     "atlas-protect.exe": "8c43f6990ef702a13f00e7fa566f3c22e33c15b367f4f8d3887ec1495f5172ff",
-    "integrity.mjs": "2783cf39c9c22d371ebc0583cb70d8587566973baf1aba452bf153183d3e2f8d",
-    "math-session.mjs": "a3e2a98e671a3d4aaff6fc105fc0dc346804945f2d045e67e1a5c3bdfa70626a",
-    "mcp.cjs": "15a135714aad3a3011bb23db7b73861b83947d149b2adc0370604a610480205b",
-    "package.json": "fbd723c4e80c9ae1410c19b4ba639f4f91bc92de224c7281d6592d2027b75cb0"
+    "integrity.mjs": "94f9ae6e47aa6c8387b44333c440d3e92b82639736290cc1c5f2bf77e8cc517c",
+    "math-session.mjs": "b4822180f4d8a3acefb79fdbb1d19f73d36a05e46e70ca0a73b4ea090be3e817",
+    "mcp.cjs": "e8a7f3285eaf14f43be4228ad3e525f3a66f09568bfc8d964028277209187787",
+    "package.json": "86725e9b56c6d74c4381b382f97fffb4f656101fce9eac49e8acf267a8da151a"
   },
-  "signature": "pvHAMQpBF/g0PeZicbhbOIErbeJopB5njfY9K0fWKWqvTTRHgTAZtCW9CAfKRCl2LAc+IBgGI5ai8cjb4TZBBg=="
+  "signature": "hTPY6SLuf4UvLMv4Q7E2pRLixR9ydbYzl09kMMmWxSipglFobig5qTy1js2jjkBLMcnoGR72ku3pBi12/xWeDA=="
 }
