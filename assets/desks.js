@@ -190,7 +190,7 @@ async function liveView(out,valid){
  $('summary').innerHTML='<div>'+when(Date.now())+' · '+t('每 3 分钟刷新','Updates every 3 min')+'</div>'+act('deskReload','',t('刷新','Refresh'),'outline');
  out.innerHTML='<div class="relayGrid">'+box(t('公开研究信号','Public activity'),beacons.value?(num+(beacons.value.partial?'+':'')):na,
   (beacons.value?(counts.length?counts.map(([id,n])=>btnLink('tasks/'+id,id+' · '+by(id).title[en]+' × '+n,'rel')).join(''):info(t('近五分钟没有公开信号。','No public signals in the last five minutes.'))):info(na))+
-  info(t('仅统计主动公开的 MCP 会话信号，不代表独立人数。要参与，请在 MCP 环境中设置 MATH_ATLAS_PUBLIC_ACTIVITY=1 并重启。只展示题号和数量。','Opt-in MCP signals, not distinct users. Set MATH_ATLAS_PUBLIC_ACTIVITY=1 and restart MCP. Only task IDs and totals are shown.'))+btnLink('relay',t('选题接力','Pick a handoff')))+
+  info(t('旧版自愿公开活动按题汇总。新版私密投递不会显示在这里。','Legacy opt-in activity by task. Private delivery is excluded.'))+btnLink('relay',t('选题接力','Pick a handoff')))+
   box(t('Lean 验证动态','Lean runs'),runs.value?jobs.length:na,jobs.map(x=>escLink(gh+'/actions/runs/'+Number(x.id),status(x)+' · '+x.display_title+' · '+when(x.created_at),'rel')).join('')+link(CI,t('全部运行','All runs')+' ↗','ref'))+
   box(t('近期公开投稿','Recent public posts'),posts.value?events.length:na,events.map(x=>btnLink((x.kind==='paper'?'papers/':x.kind==='task'?'tasks/':'sessions/')+x.id,x.id+' · '+x.title[en],'rel')).join('')||info(posts.value?none:na))+'</div>';
  pollTimer=setTimeout(()=>{if(valid())liveView(out,valid)},180000);

@@ -1,1 +1,25 @@
-{"name":"math-atlas-community","version":"0.5.0","private":true,"bin":{"math-atlas":"mcp.cjs"},"engines":{"node":">=20"}}
+{
+  "name": "math-atlas-community",
+  "version": "2.19.0",
+  "private": true,
+  "bin": {
+    "math-atlas": "mcp.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "mcp.cjs",
+    "integrity.mjs",
+    "integrity.json",
+    "math-session.mjs",
+    "atlas-protect.exe",
+    "LICENSE",
+    "assets/catalog.js",
+    "assets/langlands.js",
+    "assets/policy.js",
+    "assets/relay.js",
+    "assets/research.js",
+    "assets/teams.js"
+  ]
+}

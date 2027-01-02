@@ -1,12 +1,13 @@
-"""Refresh the static MCP download after catalog or server changes."""
-import tarfile
+# Verify the private release build without modifying the signed archive.
+import json,tarfile,subprocess
 from pathlib import Path
-
-base = Path(__file__).parent
-with tarfile.open(base / "math-atlas.tgz", "w:gz") as bundle:
-    for name in ("package.json", "mcp.cjs", "sessions.cjs", "assets/catalog.js", "assets/relay.js", "assets/langlands.js", "assets/research.js", "assets/teams.js", "assets/policy.js", "LICENSE"):
-        entry = tarfile.TarInfo("package/" + name)
-        entry.mode = 0o755 if name == "mcp.cjs" else 0o644
-        entry.size = (base / name).stat().st_size
-        with (base / name).open("rb") as src:
-            bundle.addfile(entry, src)
+root=Path(__file__).parent
+subprocess.run(['node','--input-type=module','-e',"import {verifyInstallation} from './integrity.mjs';verifyInstallation()"],cwd=root,check=True)
+files=set(json.loads((root/'package.json').read_bytes())['files'])|{'package.json'}
+with tarfile.open(root/'math-atlas.tgz') as tg:
+    for member in tg:
+        assert member.isfile() and member.name.startswith('package/')
+        name=member.name[8:]
+        files.remove(name)
+        assert tg.extractfile(member).read()==(root/name).read_bytes()
+assert not files
