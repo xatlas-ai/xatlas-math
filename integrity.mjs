@@ -13,10 +13,10 @@ export function verifyInstallation(base=import.meta.url){
   const {files,signature}=JSON.parse(read('integrity.json'));
   const message=Buffer.from('math-atlas-files/v1\n'+JSON.stringify(files));
   if(!verify(null,message,key,Buffer.from(signature,'base64')))throw Error();
-  for(const name of ["mcp.cjs", "integrity.mjs", "integrity.json", "math-session.mjs", "atlas-protect.exe", "LICENSE", "assets/catalog.js", "assets/langlands.js", "assets/policy.js", "assets/relay.js", "assets/research.js", "assets/teams.js", "package.json"]){
+  for(const name of ["atlas-http.cjs", "LICENSE-undici.txt", "mcp.cjs", "integrity.mjs", "integrity.json", "math-session.mjs", "atlas-protect.exe", "LICENSE", "assets/catalog.js", "assets/langlands.js", "assets/policy.js", "assets/relay.js", "assets/research.js", "assets/teams.js", "package.json"]){
    if(name==='integrity.json')continue;
    if(createHash('sha256').update(read(name)).digest('hex')!==files[name])throw Error();
   }
-  return '2.19.0';
+  return '2.19.1';
  }catch{throw Error('AA_INTEGRITY_FAILED: Reinstall a signed math Atlas package.')}
 }

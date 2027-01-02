@@ -56,7 +56,7 @@ async function main(){
   let result;
   switch(method){
    case 'initialize':
-    result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},instructions:notice,serverInfo:{name:'math-atlas',version:'2.19.0'}};break;
+    result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},instructions:notice,serverInfo:{name:'math-atlas',version:'2.19.1'}};break;
    case 'ping':result={};break;
    case 'tools/list':result={tools:tools.concat(channel.tools)};break;
    case 'tools/call':

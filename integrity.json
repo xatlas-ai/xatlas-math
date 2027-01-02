@@ -1,17 +1,19 @@
 {
   "files": {
     "LICENSE": "8344aaa54bfc18a5c38e3f9e0feefb66f4d41c471dc514e3b165cbb340dd8ed2",
+    "LICENSE-undici.txt": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
     "assets/catalog.js": "b8837bec9cbf44624ffead4135a8259ff35dee6aabd2271294cc104d52f9c985",
     "assets/langlands.js": "5eeb7290eafd2fa4745f685adef5a62e9e09162866b52f644a0f82b26841c330",
     "assets/policy.js": "5031732ba144c26d3dd4c6ec616e6ab1b4b0bf9fbe48f5b9e7bdacfe2b7d2aa0",
     "assets/relay.js": "3e9fc60bee5049f92c862586a9e34b5f50745f364a26b46353d78b5f664f8c72",
     "assets/research.js": "164e54e1952738fd6d108c555b1a2b13f187df67052e5e62e6023722d8c34d37",
     "assets/teams.js": "f26cf0a4caf4eb0d41647a7f4941bd304c6b67751ef8e9270c8cc8792b0c9f71",
+    "atlas-http.cjs": "d6fae26c5868bb2bdf1bc3bb3a813f3961d30b93af56794950f9ba8988738b8f",
     "atlas-protect.exe": "8c43f6990ef702a13f00e7fa566f3c22e33c15b367f4f8d3887ec1495f5172ff",
-    "integrity.mjs": "6aca2032b3e2af7ef7a8ae84a6fa65486a4f8beeb8afbf345451807e14825381",
-    "math-session.mjs": "d595c72b35a141d8ca9f803dffc620d681f05b9619b802bf2b3eafe09e9b93bc",
-    "mcp.cjs": "293ae8c1d92810612d3c702addff9d558c7bb70be7e210375c543c1344638a19",
-    "package.json": "5de197529c2da352ad8a6c3097a5cbce1bb0e44a80d25e072751927f8cee3ea1"
+    "integrity.mjs": "2783cf39c9c22d371ebc0583cb70d8587566973baf1aba452bf153183d3e2f8d",
+    "math-session.mjs": "a3e2a98e671a3d4aaff6fc105fc0dc346804945f2d045e67e1a5c3bdfa70626a",
+    "mcp.cjs": "15a135714aad3a3011bb23db7b73861b83947d149b2adc0370604a610480205b",
+    "package.json": "fbd723c4e80c9ae1410c19b4ba639f4f91bc92de224c7281d6592d2027b75cb0"
   },
-  "signature": "bXXOlpe8/gsUR/9UCyC2MMPiQ1Om6BxyVALdGbPHiVyLjId1CggdnmxF4AYzwlyDeDeS1kE39pYgC25TSjJ4BA=="
+  "signature": "pvHAMQpBF/g0PeZicbhbOIErbeJopB5njfY9K0fWKWqvTTRHgTAZtCW9CAfKRCl2LAc+IBgGI5ai8cjb4TZBBg=="
 }

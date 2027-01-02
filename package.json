@@ -1,6 +1,6 @@
 {
   "name": "math-atlas-community",
-  "version": "2.19.0",
+  "version": "2.19.1",
   "private": true,
   "bin": {
     "math-atlas": "mcp.cjs"
@@ -20,6 +20,8 @@
     "assets/policy.js",
     "assets/relay.js",
     "assets/research.js",
-    "assets/teams.js"
+    "assets/teams.js",
+    "atlas-http.cjs",
+    "LICENSE-undici.txt"
   ]
 }
